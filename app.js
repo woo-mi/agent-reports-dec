@@ -26,7 +26,7 @@ const typographyControls = [
   { id: 'report-metric-weight', param: 'metricWeight', variable: '--report-metric-weight', options: weightOptions, defaultValue: 400 },
   { id: 'report-heading-size', param: 'heading', variable: '--report-heading-size', options: [24, 26, 28, 30, 32], defaultValue: 28, unit: 'px' },
   { id: 'report-heading-weight', param: 'headingWeight', variable: '--report-heading-weight', options: weightOptions, defaultValue: 600 },
-  { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [16, 18, 20, 22, 24], defaultValue: 20, unit: 'px' },
+  { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [16, 18, 20, 22, 24], defaultValue: 16, unit: 'px' },
   { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
 ].map(control => ({ ...control, element: document.getElementById(control.id) }));
 
