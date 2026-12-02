@@ -5,6 +5,16 @@ document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();
 document.querySelector('#report').innerHTML = reportMarkup();
 initSidebar();
 
+// Fresh report views begin above the title, preserving the full top spacing.
+// Keep section links and back/forward navigation at their intended positions.
+const reportNavigation = performance.getEntriesByType('navigation')[0];
+if (!location.hash && reportNavigation?.type !== 'back_forward') {
+  window.addEventListener('pageshow', event => {
+    if (event.persisted || location.hash) return;
+    requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
+  }, { once: true });
+}
+
 const report = document.querySelector('#report');
 const widthSelector = document.querySelector('#report-width');
 const widthOptions = [968, 880, 720, 640];
