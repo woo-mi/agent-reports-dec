@@ -5,6 +5,39 @@ document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();
 document.querySelector('#report').innerHTML = reportMarkup();
 initSidebar();
 
+const report = document.querySelector('#report');
+const widthSelector = document.querySelector('#report-width');
+const textSizeSelector = document.querySelector('#report-text-size');
+const widthOptions = [968, 880, 720, 640];
+const textSizeOptions = [20, 18, 16];
+
+function applyReportVersion(updateUrl = false) {
+  const width = Number(widthSelector.value);
+  const textSize = Number(textSizeSelector.value);
+  report.style.setProperty('--content-width', `${width}px`);
+  report.style.setProperty('--report-body-size', `${textSize}px`);
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.searchParams.set('w', width);
+    url.searchParams.set('t', textSize);
+    history.replaceState(null, '', url);
+  }
+}
+
+function restoreReportVersion() {
+  const params = new URLSearchParams(location.search);
+  const width = Number(params.get('w'));
+  const textSize = Number(params.get('t'));
+  widthSelector.value = String(widthOptions.includes(width) ? width : 968);
+  textSizeSelector.value = String(textSizeOptions.includes(textSize) ? textSize : 20);
+  applyReportVersion();
+}
+
+widthSelector.addEventListener('change', () => applyReportVersion(true));
+textSizeSelector.addEventListener('change', () => applyReportVersion(true));
+window.addEventListener('popstate', restoreReportVersion);
+restoreReportVersion();
+
 let toastTimeout;
 function toast(message) {
   const node = document.querySelector('#toast');
