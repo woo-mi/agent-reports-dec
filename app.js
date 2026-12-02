@@ -1,4 +1,4 @@
-import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=20867bc0';
+import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=119b9194';
 import { sidebarMarkup, initSidebar } from './sidebar.js?v=c53ab233';
 
 document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();
@@ -20,15 +20,19 @@ const widthSelector = document.querySelector('#report-width');
 const widthOptions = [968, 880, 720, 640];
 const lengthButtons = [...document.querySelectorAll('.report-length-control [data-report-view]')];
 const lengthSections = [...report.querySelectorAll('[data-report-length]')];
-const lengthOptions = ['email', 'short', 'long'];
-const reportCopy = [...report.querySelectorAll('[data-report-copy]')];
+const lengthOptions = ['email', 'short', 'mid', 'long'];
+const reportVariants = [...report.querySelectorAll('[data-report-copy], [data-report-modes]')];
 let reportLength = 'long';
 
 function renderReportLength(value) {
   reportLength = lengthOptions.includes(value) ? value : 'long';
   const sectionType = reportLength === 'email' ? 'email' : 'full';
   for (const section of lengthSections) section.hidden = section.dataset.reportLength !== sectionType;
-  for (const copy of reportCopy) copy.hidden = copy.dataset.reportCopy !== reportLength;
+  for (const variant of reportVariants) {
+    const copyMatches = !variant.dataset.reportCopy || variant.dataset.reportCopy === reportLength;
+    const modeMatches = !variant.dataset.reportModes || variant.dataset.reportModes.trim().split(/\s+/).includes(reportLength);
+    variant.hidden = !copyMatches || !modeMatches;
+  }
   for (const button of lengthButtons) button.setAttribute('aria-pressed', String(button.dataset.reportView === reportLength));
   report.dataset.length = reportLength;
 }
@@ -39,7 +43,7 @@ function lengthForHash(fallback) {
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { return fallback; }
   const sectionType = document.getElementById(id)?.closest('[data-report-length]')?.dataset.reportLength;
   if (sectionType === 'email') return 'email';
-  if (sectionType === 'full') return fallback === 'short' ? 'short' : 'long';
+  if (sectionType === 'full') return ['short', 'mid'].includes(fallback) ? fallback : 'long';
   return fallback;
 }
 const weightOptions = [700, 600, 500, 400];

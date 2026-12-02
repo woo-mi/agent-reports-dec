@@ -52,25 +52,43 @@ const methodology = [
   ['What is recurrence?', '7-day active users ÷ 30-day active users. It is undefined when the 30-day base is zero. Portfolio totals deduplicate users across customers within each role.'],
   ['When shouldn’t I trust a number?', 'Treat rates based on 1–2 users cautiously. Zero activity may reflect onboarding, access, or tracking gaps; it does not by itself establish churn.'],
 ];
-const shortInsights = [
+const midInsights = [
   'Admins return more consistently, but the nearly ten-times-larger Explorer base offers more room to build habits.',
   'Explorers reached 24 of 38 customers; Admins reached 21. Check the 14 inactive in both roles for onboarding, access, or tracking gaps.',
   'Weekly return is about 25% at Yahoo and Zoro, versus 84.47% at Nykaa. Yahoo’s 286 monthly users make it the larger recovery opportunity.',
 ];
-const shortActions = [
+const midActions = [
   'Both have low recurrence; Yahoo has the larger recovery pool.',
   'Build more frequent use within their existing monthly Explorer bases.',
   'Their recurrence trails peers with at least 10 monthly Admins.',
   'Check onboarding, access, and tracking gaps before concluding churn.',
   'Share their adoption practices; Nykaa is the strongest broad Explorer example.',
 ];
-const shortMethodology = [
+const midMethodology = [
   'Current customer instances, including those with no events. Excludes internal users and instances, prospects, partners, and designated infrastructure events.',
   'A distinct user with a qualifying event in the last 7 or 30 complete Pacific Time calendar days, through yesterday. Event membership sets the role; users may count in both.',
   '7-day active ÷ 30-day active users; undefined at a zero base. Portfolio totals deduplicate users across customers within each role.',
   'Use caution with 1–2 users. Zero activity may mean onboarding, access, or tracking gaps, not necessarily churn.',
 ];
-const reportCopy = (long, short) => `<span data-report-copy="long">${long}</span><span data-report-copy="short" hidden>${short}</span>`;
+const shortInsightTitles = [
+  'Admins are stickier; Explorers offer more scale.',
+  'Investigate 14 customers inactive in both roles.',
+  'Re-engage Yahoo and Zoro; prioritize Yahoo’s scale.',
+];
+const shortActionTitles = [
+  'Reactivate Yahoo and Zoro Explorers; start with Yahoo.',
+  'Build more regular Explorer usage at Conoco and Blend.',
+  'Re-engage Admin champions at Yahoo and Conoco.',
+  'Check onboarding, access, and tracking at 14 inactive customers.',
+  'Learn from Nykaa, Rubrik, Cisco, and Propertyfinder.',
+];
+const shortMethodology = [
+  'Current customers, including inactive ones; excludes internal users and instances, prospects, partners, and designated infrastructure events.',
+  'Distinct users with a qualifying event in the last 7 or 30 complete Pacific Time days; event-based roles may overlap.',
+  '7-day ÷ 30-day active users; undefined at zero. Portfolio totals deduplicate users across customers by role.',
+  'Rates from 1–2 users are fragile; zero activity alone does not prove churn.',
+];
+const reportCopy = (long, mid, short = mid) => `<span data-report-copy="long">${long}</span><span data-report-copy="mid" hidden>${mid}</span><span data-report-copy="short" hidden>${short}</span>`;
 const finding = text => `<div class="report-finding"><span class="finding-bullet" aria-hidden="true">•</span><div><p>${text}</p>${activityLink}</div></div>`;
 
 function emailReportMarkup() {
@@ -118,10 +136,10 @@ export function reportMarkup() {
       <section class="report-section overview-section" id="at-a-glance" aria-labelledby="glance-heading">
         <h2 id="glance-heading">At a glance</h2>
         <ul class="report-takeaways">
-          <li><span class="takeaway-symbol" aria-hidden="true">↑</span><p>${reportCopy('Explorer adoption is broader — <strong>24</strong> of <strong>38</strong> customers have monthly activity, versus <strong>21</strong> for Admins.', 'Explorers reach <strong>24 of 38</strong> customers; Admins reach <strong>21</strong>.')}</p></li>
-          <li><span class="takeaway-symbol" aria-hidden="true">↓</span><p>${reportCopy('Re-engage Yahoo and Zoro first — Explorer recurrence is <strong>25.52%</strong> and <strong>25.00%</strong>; Yahoo has the larger recovery pool.', 'Prioritize Yahoo (<strong>25.52%</strong>) and Zoro (<strong>25.00%</strong>); Yahoo has the larger recovery pool.')}</p></li>
-          <li><span class="takeaway-symbol" aria-hidden="true">→</span><p>${reportCopy('Investigate <strong>14</strong> customers with no activity in either role — distinguish onboarding, access, and telemetry gaps from churn risk.', 'Check <strong>14</strong> inactive customers for onboarding, access, or tracking gaps before concluding churn.')}</p></li>
-          <li><span class="takeaway-symbol" aria-hidden="true">→</span><p>${reportCopy('Deepen Conoco and Blend usage, re-engage Admin champions at Yahoo and Conoco, and replicate Nykaa’s <strong>84.47%</strong> Explorer recurrence.', 'Deepen Conoco and Blend usage, re-engage Yahoo/Conoco Admins, and learn from Nykaa’s <strong>84.47%</strong> recurrence.')}</p></li>
+          <li><span class="takeaway-symbol" aria-hidden="true">↑</span><p>${reportCopy('Explorer adoption is broader — <strong>24</strong> of <strong>38</strong> customers have monthly activity, versus <strong>21</strong> for Admins.', 'Explorers reach <strong>24 of 38</strong> customers; Admins reach <strong>21</strong>.', 'Explorers reach more customers: <strong>24 of 38</strong> versus <strong>21</strong> for Admins.')}</p></li>
+          <li><span class="takeaway-symbol" aria-hidden="true">↓</span><p>${reportCopy('Re-engage Yahoo and Zoro first — Explorer recurrence is <strong>25.52%</strong> and <strong>25.00%</strong>; Yahoo has the larger recovery pool.', 'Prioritize Yahoo (<strong>25.52%</strong>) and Zoro (<strong>25.00%</strong>); Yahoo has the larger recovery pool.', 'Reactivate Yahoo and Zoro: Explorer recurrence is about <strong>25%</strong>.')}</p></li>
+          <li><span class="takeaway-symbol" aria-hidden="true">→</span><p>${reportCopy('Investigate <strong>14</strong> customers with no activity in either role — distinguish onboarding, access, and telemetry gaps from churn risk.', 'Check <strong>14</strong> inactive customers for onboarding, access, or tracking gaps before concluding churn.', 'Investigate <strong>14</strong> inactive customers before concluding churn.')}</p></li>
+          <li><span class="takeaway-symbol" aria-hidden="true">→</span><p>${reportCopy('Deepen Conoco and Blend usage, re-engage Admin champions at Yahoo and Conoco, and replicate Nykaa’s <strong>84.47%</strong> Explorer recurrence.', 'Deepen Conoco and Blend usage, re-engage Yahoo/Conoco Admins, and learn from Nykaa’s <strong>84.47%</strong> recurrence.', 'Build usage at Conoco and Blend; learn from Nykaa’s <strong>84.47%</strong> Explorer recurrence.')}</p></li>
         </ul>
         <div class="report-kpis" id="portfolio-totals" aria-label="Portfolio activity totals">
           ${kpis.map(([title, context, value]) => `<div class="report-kpi"><div class="kpi-heading"><h3>${title}</h3><p>${context}</p></div><p class="kpi-value">${value}</p></div>`).join('')}
@@ -129,19 +147,19 @@ export function reportMarkup() {
       </section>
       <section class="report-section executive-section" id="executive-summary" aria-labelledby="executive-heading">
         <h2 id="executive-heading">Executive summary</h2>
-        <div class="report-insights">${insights.map(([title, body, metric, label, link, href], index) => `<div class="report-insight"><div class="insight-copy"><h3>${title}</h3><p>${reportCopy(body, shortInsights[index])}</p>${sourceLink(link, href)}</div><div class="insight-metric"><p class="executive-value">${metric}</p><p>${label}</p></div></div>`).join('')}</div>
+        <div class="report-insights">${insights.map(([title, body, metric, label, link, href], index) => `<div class="report-insight"><div class="insight-copy"><h3>${reportCopy(title, title, shortInsightTitles[index])}</h3><p data-report-modes="long mid">${reportCopy(body, midInsights[index])}</p>${sourceLink(link, href)}</div><div class="insight-metric"><p class="executive-value">${metric}</p><p>${label}</p></div></div>`).join('')}</div>
       </section>
       <section class="report-section coverage-section" id="coverage-retention" aria-labelledby="coverage-heading">
         <h2 id="coverage-heading">Coverage and retention</h2>
         <div class="coverage-subsections">
-          <section class="report-chart-section" aria-labelledby="customer-coverage-heading"><div class="chart-introduction"><h3 id="customer-coverage-heading">Customer coverage</h3>${finding(reportCopy('Explorers reach more customers. Over 30 days, 17 of 38 customers had no Admin activity and 14 had no Explorer activity. Among customers with 30-day activity in each role, 2 had no Admin activity in the last 7 days and 1 had no Explorer activity.', 'Of 38 customers, 17 had no monthly Admin activity and 14 had no Explorer activity. Among monthly-active customers, 2 had no weekly Admin activity and 1 had no Explorer activity.'))}</div>${coverageChart()}</section>
-          <section class="report-chart-section" aria-labelledby="recurrence-heading"><div class="chart-introduction"><h3 id="recurrence-heading">Recurrence by customer</h3>${finding(reportCopy('Admin recurrence exceeds 70% at 12 of 21 customers with 30-day activity, compared with 7 of 24 for Explorers. Explorer recurrence is more concentrated in the typical and strong bands.', 'Recurrence exceeds 70% at 12 of 21 monthly-active Admin customers, versus 7 of 24 for Explorers. Explorers cluster in the typical and strong bands.'))}</div>${recurrenceChart()}</section>
+          <section class="report-chart-section" aria-labelledby="customer-coverage-heading"><div class="chart-introduction"><h3 id="customer-coverage-heading">Customer coverage</h3>${finding(reportCopy('Explorers reach more customers. Over 30 days, 17 of 38 customers had no Admin activity and 14 had no Explorer activity. Among customers with 30-day activity in each role, 2 had no Admin activity in the last 7 days and 1 had no Explorer activity.', 'Of 38 customers, 17 had no monthly Admin activity and 14 had no Explorer activity. Among monthly-active customers, 2 had no weekly Admin activity and 1 had no Explorer activity.', 'Explorers reach more customers in both the 30-day and 7-day windows.'))}</div>${coverageChart()}</section>
+          <section class="report-chart-section" aria-labelledby="recurrence-heading"><div class="chart-introduction"><h3 id="recurrence-heading">Recurrence by customer</h3>${finding(reportCopy('Admin recurrence exceeds 70% at 12 of 21 customers with 30-day activity, compared with 7 of 24 for Explorers. Explorer recurrence is more concentrated in the typical and strong bands.', 'Recurrence exceeds 70% at 12 of 21 monthly-active Admin customers, versus 7 of 24 for Explorers. Explorers cluster in the typical and strong bands.', 'Admins exceed 70% recurrence at 12 of 21 customers; Explorers at 7 of 24.'))}</div>${recurrenceChart()}</section>
         </div>
       </section>
       <section class="report-section account-section" id="account-priorities" aria-labelledby="account-heading">
         <h2 id="account-heading">${reportCopy('Large-base accounts separate leaders from reactivation risks, Account priorities: scale and recurrence', 'Account priorities: scale and recurrence')}</h2>
-        ${finding(reportCopy('Nykaa leads at 435 of 515 Explorers (84.47%). Yahoo has 213 monthly Explorers with no activity in the last 7 days.', 'Nykaa leads: 435 of 515 Explorers (84.47%). Yahoo has 213 monthly Explorers inactive in the last week.'))}
-        ${finding(reportCopy('Conoco and Blend are near 46% recurrence; focus on more consistent use among their existing Explorer bases.', 'Conoco and Blend are near 46% recurrence: build more consistent Explorer usage.'))}
+        ${finding(reportCopy('Nykaa leads at 435 of 515 Explorers (84.47%). Yahoo has 213 monthly Explorers with no activity in the last 7 days.', 'Nykaa leads: 435 of 515 Explorers (84.47%). Yahoo has 213 monthly Explorers inactive in the last week.', 'Nykaa leads at 84.47%; Yahoo has 213 monthly Explorers to reactivate.'))}
+        ${finding(reportCopy('Conoco and Blend are near 46% recurrence; focus on more consistent use among their existing Explorer bases.', 'Conoco and Blend are near 46% recurrence: build more consistent Explorer usage.', 'Build habits at Conoco and Blend, both near 46% Explorer recurrence.'))}
         ${explorerChart()}
         <section class="admin-comparison" id="admin-participation" aria-labelledby="admin-heading">
           <header><h3 id="admin-heading">Admin participation: focus on Yahoo and Conoco</h3><p>Selected accounts with at least 10 monthly active Admins. ${activityLink}</p></header>
@@ -154,11 +172,11 @@ export function reportMarkup() {
       </section>
       <section class="report-section inactive-section" id="inactive-customers" aria-labelledby="inactive-heading">
         <h2 id="inactive-heading">Fourteen customers show no activity in either role</h2>
-        <div class="inactive-copy"><h3>Avtal, Cashflo, Collectors, Coreconsults, Homestoryrewards, Mill-all, Msfiber, Multimoney, Nice, Nilesecure, Nutanix, Searchlightcap, Valiantenergy, and Yearup</h3><p>${reportCopy('recorded zero 30-day Admin and Explorer activity. This pattern warrants investigation, but the activity data alone cannot distinguish onboarding or access issues, role instrumentation gaps, and genuine churn risk.', 'had no 30-day activity in either role. Check onboarding, access, and tracking before interpreting this as churn.')}</p>${sourceLink('Zero-activity rows', '#zero-activity-rows')}</div>
+        <div class="inactive-copy"><h3 data-report-modes="long mid">Avtal, Cashflo, Collectors, Coreconsults, Homestoryrewards, Mill-all, Msfiber, Multimoney, Nice, Nilesecure, Nutanix, Searchlightcap, Valiantenergy, and Yearup</h3><p>${reportCopy('recorded zero 30-day Admin and Explorer activity. This pattern warrants investigation, but the activity data alone cannot distinguish onboarding or access issues, role instrumentation gaps, and genuine churn risk.', 'had no 30-day activity in either role. Check onboarding, access, and tracking before interpreting this as churn.', 'Investigate 14 customers with no 30-day activity in either role; zero activity alone does not prove churn.')}</p>${sourceLink('Zero-activity rows', '#zero-activity-rows')}</div>
       </section>
       <section class="report-section actions-section" id="recommended-actions" aria-labelledby="actions-heading">
         <h2 id="actions-heading">Recommended actions</h2>
-        <ol class="report-actions">${actions.map(([title, body, link], index) => `<li><span class="action-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h3>${title}</h3><p>${reportCopy(body, shortActions[index])}</p>${link ? activityLink : ''}</div></li>`).join('')}</ol>
+        <ol class="report-actions">${actions.map(([title, body, link], index) => `<li><span class="action-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h3>${reportCopy(title, title, shortActionTitles[index])}</h3><p data-report-modes="long mid">${reportCopy(body, midActions[index])}</p>${link ? activityLink : ''}</div></li>`).join('')}</ol>
       </section>
       <section class="report-section activity-section" id="complete-customer-activity" aria-labelledby="activity-heading">
         <h2 id="activity-heading">Complete customer-level activity</h2>
@@ -170,7 +188,7 @@ export function reportMarkup() {
       </section>
       <section class="report-section methodology-section" id="methodology" aria-labelledby="methodology-heading">
         <h2 id="methodology-heading">Methodology &amp; caveats</h2>
-        <dl class="report-methodology">${methodology.map(([question, answer], index) => `<div><dt>${question}</dt><dd>${reportCopy(answer, shortMethodology[index])}</dd></div>`).join('')}</dl>
+        <dl class="report-methodology">${methodology.map(([question, answer], index) => `<div><dt>${question}</dt><dd>${reportCopy(answer, midMethodology[index], shortMethodology[index])}</dd></div>`).join('')}</dl>
         ${sourceLink('Source and results')}
       </section>
     </div>
