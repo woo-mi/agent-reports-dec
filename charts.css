@@ -84,3 +84,8 @@
   .report-chart__mobile-label { display: block; color: var(--chart-muted); font-weight: 400; }
   .report-chart__accounts-axis { display: block; margin-top: 4px; }
 }
+@container report (min-width: 600px) and (max-width: 720px) {
+  .report-chart--accounts { --chart-account-width: 100px; --chart-counts-width: 96px; --chart-rate-width: 80px; --chart-account-gap: 16px; }
+  .report-chart__accounts-axis .report-chart__axis { height: 21px; }
+  .report-chart__accounts-axis .report-chart__axis .report-chart__tick { display: block; }
+}

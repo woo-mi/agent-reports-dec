@@ -1,4 +1,4 @@
-import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js';
+import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=895b90a3';
 import { sidebarMarkup, initSidebar } from './sidebar.js';
 
 document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();

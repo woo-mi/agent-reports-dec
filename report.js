@@ -57,11 +57,13 @@ const finding = text => `<div class="report-finding"><span class="finding-bullet
 export function reportMarkup() {
   return `<div class="report-document">
     <header class="report-header" id="report-top">
-      <h1>Customer Admin and Explorer Activity</h1>
+      <h1>Customer Admin and Explorer <span class="report-title-ending">Activity</span></h1>
       <div class="report-metadata">
         <time datetime="2026-10-10T09:00:00-07:00">Oct 10, 2026, 9:00 AM</time>
-        <span class="metadata-item">${calendarIcon}<span>Everyday, 9:00 AM · America/Los_Angeles</span></span>
-        <span class="metadata-item">${mailIcon}<span>Email · alonzo@wisdom.ai</span></span>
+        <div class="metadata-details">
+          <span class="metadata-item">${calendarIcon}<span>Everyday, 9:00 AM · America/Los_Angeles</span></span>
+          <span class="metadata-item">${mailIcon}<span><span class="metadata-email-prefix">Email · </span>alonzo@wisdom.ai</span></span>
+        </div>
       </div>
     </header>
     <div class="report-sections">
