@@ -1,4 +1,4 @@
-import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=74cacefa';
+import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=20867bc0';
 import { sidebarMarkup, initSidebar } from './sidebar.js?v=c53ab233';
 
 document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();
@@ -20,11 +20,15 @@ const widthSelector = document.querySelector('#report-width');
 const widthOptions = [968, 880, 720, 640];
 const lengthButtons = [...document.querySelectorAll('.report-length-control [data-report-view]')];
 const lengthSections = [...report.querySelectorAll('[data-report-length]')];
+const lengthOptions = ['email', 'short', 'long'];
+const reportCopy = [...report.querySelectorAll('[data-report-copy]')];
 let reportLength = 'long';
 
 function renderReportLength(value) {
-  reportLength = value === 'short' ? 'short' : 'long';
-  for (const section of lengthSections) section.hidden = section.dataset.reportLength !== reportLength;
+  reportLength = lengthOptions.includes(value) ? value : 'long';
+  const sectionType = reportLength === 'email' ? 'email' : 'full';
+  for (const section of lengthSections) section.hidden = section.dataset.reportLength !== sectionType;
+  for (const copy of reportCopy) copy.hidden = copy.dataset.reportCopy !== reportLength;
   for (const button of lengthButtons) button.setAttribute('aria-pressed', String(button.dataset.reportView === reportLength));
   report.dataset.length = reportLength;
 }
@@ -33,7 +37,10 @@ function lengthForHash(fallback) {
   if (!location.hash) return fallback;
   let id;
   try { id = decodeURIComponent(location.hash.slice(1)); } catch { return fallback; }
-  return document.getElementById(id)?.closest('[data-report-length]')?.dataset.reportLength || fallback;
+  const sectionType = document.getElementById(id)?.closest('[data-report-length]')?.dataset.reportLength;
+  if (sectionType === 'email') return 'email';
+  if (sectionType === 'full') return fallback === 'short' ? 'short' : 'long';
+  return fallback;
 }
 const weightOptions = [700, 600, 500, 400];
 const typographyControls = [
@@ -77,7 +84,7 @@ function applyReportVersion(updateUrl = false) {
 function restoreReportVersion() {
   const params = new URLSearchParams(location.search);
   widthSelector.value = String(validOption(params.get('w'), widthOptions, 968));
-  const requestedLength = params.get('length') === 'short' ? 'short' : 'long';
+  const requestedLength = lengthOptions.includes(params.get('length')) ? params.get('length') : 'long';
   renderReportLength(lengthForHash(requestedLength));
   if (reportLength !== requestedLength) {
     const url = new URL(location.href);
@@ -96,7 +103,7 @@ window.addEventListener('popstate', restoreReportVersion);
 restoreReportVersion();
 
 function switchReportLength(value) {
-  if (value !== 'short' && value !== 'long') return;
+  if (!lengthOptions.includes(value)) return;
   renderReportLength(value);
   const url = new URL(location.href);
   url.hash = '';
