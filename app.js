@@ -1,5 +1,5 @@
 import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=895b90a3';
-import { sidebarMarkup, initSidebar } from './sidebar.js';
+import { sidebarMarkup, initSidebar } from './sidebar.js?v=c53ab233';
 
 document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();
 document.querySelector('#report').innerHTML = reportMarkup();

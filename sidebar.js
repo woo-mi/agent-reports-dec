@@ -163,7 +163,7 @@ export function initSidebar() {
 
   const mobile = matchMedia('(max-width: 900px)');
   const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘B' : 'Ctrl+B';
-  let desktopExpanded = true;
+  let desktopExpanded = false;
   let mobileExpanded = false;
   toggle.setAttribute('aria-controls', 'app-sidebar');
   toggle.setAttribute('aria-keyshortcuts', 'Meta+B Control+B');
