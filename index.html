@@ -8,11 +8,11 @@
     <title>Agent Reports Dec</title>
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
     <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./app.css?v=b041adcc">
+    <link rel="stylesheet" href="./app.css?v=001bc1b5">
     <link rel="stylesheet" href="./sidebar.css">
-    <link rel="stylesheet" href="./report.css?v=d2361676">
+    <link rel="stylesheet" href="./report.css?v=9aa1af53">
     <link rel="stylesheet" href="./charts.css?v=956c2bd2">
-    <script type="module" src="./app.js?v=c34674e7"></script>
+    <script type="module" src="./app.js?v=0c7e94fe"></script>
   </head>
   <body data-pet-version="v3" class="pet-sidebar-collapsed">
     <a class="skip-link" href="#report">Skip to report</a>
@@ -35,6 +35,10 @@
       </main>
     </div>
     <div class="report-version-controls" role="group" aria-label="Report version">
+      <div class="report-length-control" role="group" aria-label="Report length">
+        <button type="button" data-report-view="short" aria-pressed="false" aria-controls="report-short">Short</button>
+        <button type="button" data-report-view="long" aria-pressed="true" aria-controls="report-long">Long</button>
+      </div>
       <label class="report-version-control" title="Content width">
         <span aria-hidden="true">W:</span>
         <select id="report-width" aria-label="Content width in pixels">

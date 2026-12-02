@@ -54,6 +54,34 @@ const methodology = [
 ];
 const finding = text => `<div class="report-finding"><span class="finding-bullet" aria-hidden="true">•</span><div><p>${text}</p>${activityLink}</div></div>`;
 
+function shortReportMarkup() {
+  const metrics = [
+    ['Explorer recurrence', '59.82%', '1,176 of 1,966 monthly active users'],
+    ['Admin recurrence', '66.67%', '136 of 204 monthly active users'],
+    ['Customers with no activity', '14', 'of 38 customers · Both roles · 30 days'],
+  ];
+  const priorities = [
+    ['Re-engage Yahoo and Zoro first', 'Explorer recurrence is 25.52% and 25.00%. Yahoo has the larger recovery pool: 213 monthly active Explorers had no activity in the last 7 days.'],
+    ['Build more consistent usage', 'Deepen Explorer usage at Conoco and Blend (about 46% recurrence), re-engage Admin champions at Yahoo and Conoco, and learn from Nykaa’s 84.47% Explorer recurrence.'],
+    ['Investigate the 14 inactive customers', 'Check onboarding, access, and tracking gaps before treating zero activity as churn.'],
+  ];
+  return `<div class="report-sections short-report-sections" id="report-short" data-report-length="short" hidden>
+    <section class="report-section short-overview" aria-labelledby="short-overview-heading">
+      <h2 id="short-overview-heading">At a glance</h2>
+      <p class="short-summary">Explorers reach more customers — <strong>24 of 38</strong>, versus <strong>21</strong> for Admins — but Admins return more consistently. Explorer engagement is the larger opportunity: its monthly user base is nearly ten times larger.</p>
+      <div class="short-metrics" aria-label="Key report metrics">${metrics.map(([label, value, context]) => `<div class="short-metric"><h3>${label}</h3><p class="executive-value">${value}</p><p class="short-metric-context">${context}</p></div>`).join('')}</div>
+    </section>
+    <section class="report-section short-actions" aria-labelledby="short-actions-heading">
+      <h2 id="short-actions-heading">Priority actions</h2>
+      <ol class="report-actions">${priorities.map(([title, body], index) => `<li><span class="action-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h3>${title}</h3><p>${body}</p></div></li>`).join('')}</ol>
+    </section>
+    <footer class="short-report-footer">
+      <aside class="activity-reading-panel"><h4>How to read</h4><p>Recurrence = 7-day active users ÷ 30-day active users; undefined when the 30-day base is zero. Treat small user bases and zero activity cautiously.</p></aside>
+      <a class="report-source short-full-report" href="?length=long" data-report-view="long">Read the full report <span aria-hidden="true">→</span></a>
+    </footer>
+  </div>`;
+}
+
 export function reportMarkup() {
   return `<div class="report-document">
     <header class="report-header" id="report-top">
@@ -66,7 +94,8 @@ export function reportMarkup() {
         </div>
       </div>
     </header>
-    <div class="report-sections">
+    ${shortReportMarkup()}
+    <div class="report-sections" id="report-long" data-report-length="long">
       <section class="report-section overview-section" id="at-a-glance" aria-labelledby="glance-heading">
         <h2 id="glance-heading">At a glance</h2>
         <ul class="report-takeaways">

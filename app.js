@@ -1,4 +1,4 @@
-import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=895b90a3';
+import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=74cacefa';
 import { sidebarMarkup, initSidebar } from './sidebar.js?v=c53ab233';
 
 document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();
@@ -18,6 +18,23 @@ if (!location.hash && reportNavigation?.type !== 'back_forward') {
 const report = document.querySelector('#report');
 const widthSelector = document.querySelector('#report-width');
 const widthOptions = [968, 880, 720, 640];
+const lengthButtons = [...document.querySelectorAll('.report-length-control [data-report-view]')];
+const lengthSections = [...report.querySelectorAll('[data-report-length]')];
+let reportLength = 'long';
+
+function renderReportLength(value) {
+  reportLength = value === 'short' ? 'short' : 'long';
+  for (const section of lengthSections) section.hidden = section.dataset.reportLength !== reportLength;
+  for (const button of lengthButtons) button.setAttribute('aria-pressed', String(button.dataset.reportView === reportLength));
+  report.dataset.length = reportLength;
+}
+
+function lengthForHash(fallback) {
+  if (!location.hash) return fallback;
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return fallback; }
+  return document.getElementById(id)?.closest('[data-report-length]')?.dataset.reportLength || fallback;
+}
 const weightOptions = [700, 600, 500, 400];
 const typographyControls = [
   { id: 'report-title-size', param: 'title', variable: '--report-title-size', options: [32, 36, 40, 44, 48], defaultValue: 40, unit: 'px' },
@@ -44,17 +61,29 @@ function applyReportVersion(updateUrl = false) {
     control.element.value = String(value);
     report.style.setProperty(control.variable, `${value}${control.unit || ''}`);
   }
-  if (updateUrl) {
-    const url = new URL(location.href);
-    url.searchParams.set('w', width);
-    for (const control of typographyControls) url.searchParams.set(control.param, control.element.value);
-    history.replaceState(null, '', url);
+  const url = new URL(location.href);
+  url.searchParams.set('w', width);
+  url.searchParams.set('length', reportLength);
+  for (const control of typographyControls) url.searchParams.set(control.param, control.element.value);
+  if (updateUrl) history.replaceState(null, '', url);
+  for (const link of report.querySelectorAll('a[data-report-view]')) {
+    const linkUrl = new URL(url);
+    linkUrl.hash = '';
+    linkUrl.searchParams.set('length', link.dataset.reportView);
+    link.href = linkUrl.href;
   }
 }
 
 function restoreReportVersion() {
   const params = new URLSearchParams(location.search);
   widthSelector.value = String(validOption(params.get('w'), widthOptions, 968));
+  const requestedLength = params.get('length') === 'short' ? 'short' : 'long';
+  renderReportLength(lengthForHash(requestedLength));
+  if (reportLength !== requestedLength) {
+    const url = new URL(location.href);
+    url.searchParams.set('length', reportLength);
+    history.replaceState(null, '', url);
+  }
   for (const control of typographyControls) {
     control.element.value = String(validOption(params.get(control.param), control.options, control.defaultValue));
   }
@@ -65,6 +94,35 @@ widthSelector.addEventListener('change', () => applyReportVersion(true));
 for (const control of typographyControls) control.element.addEventListener('change', () => applyReportVersion(true));
 window.addEventListener('popstate', restoreReportVersion);
 restoreReportVersion();
+
+function switchReportLength(value) {
+  if (value !== 'short' && value !== 'long') return;
+  renderReportLength(value);
+  const url = new URL(location.href);
+  url.hash = '';
+  history.replaceState(null, '', url);
+  applyReportVersion(true);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}
+
+document.addEventListener('click', event => {
+  const control = event.target.closest('[data-report-view]');
+  if (!control || (!report.contains(control) && !control.closest('.report-length-control'))) return;
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const restoreFocus = report.contains(control);
+  switchReportLength(control.dataset.reportView);
+  if (restoreFocus) report.focus({ preventScroll: true });
+});
+window.addEventListener('hashchange', () => {
+  const targetLength = lengthForHash(reportLength);
+  if (targetLength !== reportLength) {
+    renderReportLength(targetLength);
+    applyReportVersion(true);
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    target?.scrollIntoView({ block: 'start' });
+  }
+});
 
 const typographyToggle = document.querySelector('#typography-toggle');
 const typographyPanel = document.querySelector('#typography-panel');
