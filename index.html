@@ -9,22 +9,24 @@
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
     <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./app.css">
+    <link rel="stylesheet" href="./sidebar.css">
     <link rel="stylesheet" href="./report.css">
     <link rel="stylesheet" href="./charts.css">
     <script type="module" src="./app.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#report">Skip to report</a>
-    <aside class="app-sidebar" id="app-sidebar" aria-label="Workspace sidebar"></aside>
-    <button class="sidebar-backdrop" aria-label="Close navigation" hidden></button>
+    <aside class="pet-sidebar" id="app-sidebar" aria-label="Main navigation"></aside>
+    <button id="sidebar-backdrop" class="sidebar-backdrop" aria-label="Close navigation" hidden></button>
     <div class="app-workspace">
       <header class="workspace-toolbar">
-        <button class="icon-button" id="sidebar-toggle" aria-controls="app-sidebar" aria-expanded="true" aria-label="Toggle sidebar"></button>
-        <a class="workspace-title" href="#report">Agent Reports Dec</a>
-        <span class="version-label">20px — 968px</span>
         <div class="toolbar-actions">
-          <button class="icon-button" id="copy-link" aria-label="Copy report link" title="Copy report link"></button>
-          <button class="icon-button" id="print-report" aria-label="Print report" title="Print report"></button>
+          <button class="report-toolbar-button" id="share-report" aria-label="Share report link" title="Share report link"><img src="./assets/B5tBI.svg" width="18" height="18" alt=""></button>
+          <button class="report-toolbar-button" id="report-more" aria-label="More report actions" aria-haspopup="menu" aria-expanded="false" aria-controls="report-actions-menu" title="More"><img src="./assets/iaFnN.svg" width="18" height="18" alt=""></button>
+          <div class="report-actions-menu" id="report-actions-menu" role="menu" aria-label="Report actions" hidden>
+            <button id="copy-link" role="menuitem" type="button">Copy link</button>
+            <button id="print-report" role="menuitem" type="button">Print report</button>
+          </div>
         </div>
       </header>
       <main class="report-canvas">
