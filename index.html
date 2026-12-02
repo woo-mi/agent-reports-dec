@@ -8,11 +8,11 @@
     <title>Agent Reports Dec</title>
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
     <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./app.css?v=aa88d2cc">
+    <link rel="stylesheet" href="./app.css?v=e88d9b83">
     <link rel="stylesheet" href="./sidebar.css">
-    <link rel="stylesheet" href="./report.css?v=07002eb3">
+    <link rel="stylesheet" href="./report.css?v=5f535bf5">
     <link rel="stylesheet" href="./charts.css?v=956c2bd2">
-    <script type="module" src="./app.js?v=519e745c"></script>
+    <script type="module" src="./app.js?v=7c9a9e6f"></script>
   </head>
   <body>
     <a class="skip-link" href="#report">Skip to report</a>
@@ -44,14 +44,35 @@
           <option value="640">640</option>
         </select>
       </label>
-      <label class="report-version-control" title="Body text size">
-        <span aria-hidden="true">T:</span>
-        <select id="report-text-size" aria-label="Body text size in pixels">
-          <option value="20" selected>20</option>
-          <option value="18">18</option>
-          <option value="16">16</option>
-        </select>
-      </label>
+      <button class="report-version-control typography-toggle" id="typography-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="typography-panel">Typography</button>
+      <section class="typography-panel" id="typography-panel" role="dialog" aria-labelledby="typography-heading" hidden>
+        <header class="typography-panel-header">
+          <h2 id="typography-heading">Typography</h2>
+          <button id="typography-close" class="typography-close" type="button" aria-label="Close typography controls"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+        </header>
+        <div class="typography-columns" aria-hidden="true"><span>Style</span><span>Size</span><span>Weight</span></div>
+        <div class="typography-row">
+          <span>Report title</span>
+          <select class="typography-field" id="report-title-size" aria-label="Report title size in pixels"><option value="48">48</option><option value="44">44</option><option value="40" selected>40</option><option value="36">36</option><option value="32">32</option></select>
+          <select class="typography-field" id="report-title-weight" aria-label="Report title weight"><option value="700" selected>Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
+        </div>
+        <div class="typography-row">
+          <span>Executive metrics</span>
+          <select class="typography-field" id="report-metric-size" aria-label="Executive metrics size in pixels"><option value="40">40</option><option value="36">36</option><option value="34" selected>34</option><option value="32">32</option><option value="30">30</option><option value="28">28</option></select>
+          <select class="typography-field" id="report-metric-weight" aria-label="Executive metrics weight"><option value="700">Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
+        </div>
+        <div class="typography-row">
+          <span>Section headings</span>
+          <select class="typography-field" id="report-heading-size" aria-label="Section headings size in pixels"><option value="32">32</option><option value="30">30</option><option value="28" selected>28</option><option value="26">26</option><option value="24">24</option></select>
+          <select class="typography-field" id="report-heading-weight" aria-label="Section headings weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
+        </div>
+        <div class="typography-row">
+          <span>Body text</span>
+          <select class="typography-field" id="report-text-size" aria-label="Body text size in pixels"><option value="24">24</option><option value="22">22</option><option value="20" selected>20</option><option value="18">18</option><option value="16">16</option></select>
+          <select class="typography-field" id="report-body-weight" aria-label="Body text weight"><option value="700">Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
+        </div>
+        <footer class="typography-panel-footer"><button id="typography-reset" type="button">Reset typography</button></footer>
+      </section>
     </div>
     <div class="toast" id="toast" role="status" hidden></div>
     <noscript><p class="noscript-notice">Please enable JavaScript to view Agent Reports Dec.</p></noscript>

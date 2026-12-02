@@ -7,36 +7,101 @@ initSidebar();
 
 const report = document.querySelector('#report');
 const widthSelector = document.querySelector('#report-width');
-const textSizeSelector = document.querySelector('#report-text-size');
 const widthOptions = [968, 880, 720, 640];
-const textSizeOptions = [20, 18, 16];
+const weightOptions = [700, 600, 500, 400];
+const typographyControls = [
+  { id: 'report-title-size', param: 'title', variable: '--report-title-size', options: [32, 36, 40, 44, 48], defaultValue: 40, unit: 'px' },
+  { id: 'report-title-weight', param: 'titleWeight', variable: '--report-title-weight', options: weightOptions, defaultValue: 700 },
+  { id: 'report-metric-size', param: 'metric', variable: '--report-metric-size', options: [28, 30, 32, 34, 36, 40], defaultValue: 34, unit: 'px' },
+  { id: 'report-metric-weight', param: 'metricWeight', variable: '--report-metric-weight', options: weightOptions, defaultValue: 400 },
+  { id: 'report-heading-size', param: 'heading', variable: '--report-heading-size', options: [24, 26, 28, 30, 32], defaultValue: 28, unit: 'px' },
+  { id: 'report-heading-weight', param: 'headingWeight', variable: '--report-heading-weight', options: weightOptions, defaultValue: 600 },
+  { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [16, 18, 20, 22, 24], defaultValue: 20, unit: 'px' },
+  { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
+].map(control => ({ ...control, element: document.getElementById(control.id) }));
+
+function validOption(value, options, fallback) {
+  const number = Number(value);
+  return options.includes(number) ? number : fallback;
+}
 
 function applyReportVersion(updateUrl = false) {
-  const width = Number(widthSelector.value);
-  const textSize = Number(textSizeSelector.value);
+  const width = validOption(widthSelector.value, widthOptions, 968);
+  widthSelector.value = String(width);
   report.style.setProperty('--content-width', `${width}px`);
-  report.style.setProperty('--report-body-size', `${textSize}px`);
+  for (const control of typographyControls) {
+    const value = validOption(control.element.value, control.options, control.defaultValue);
+    control.element.value = String(value);
+    report.style.setProperty(control.variable, `${value}${control.unit || ''}`);
+  }
   if (updateUrl) {
     const url = new URL(location.href);
     url.searchParams.set('w', width);
-    url.searchParams.set('t', textSize);
+    for (const control of typographyControls) url.searchParams.set(control.param, control.element.value);
     history.replaceState(null, '', url);
   }
 }
 
 function restoreReportVersion() {
   const params = new URLSearchParams(location.search);
-  const width = Number(params.get('w'));
-  const textSize = Number(params.get('t'));
-  widthSelector.value = String(widthOptions.includes(width) ? width : 968);
-  textSizeSelector.value = String(textSizeOptions.includes(textSize) ? textSize : 20);
+  widthSelector.value = String(validOption(params.get('w'), widthOptions, 968));
+  for (const control of typographyControls) {
+    control.element.value = String(validOption(params.get(control.param), control.options, control.defaultValue));
+  }
   applyReportVersion();
 }
 
 widthSelector.addEventListener('change', () => applyReportVersion(true));
-textSizeSelector.addEventListener('change', () => applyReportVersion(true));
+for (const control of typographyControls) control.element.addEventListener('change', () => applyReportVersion(true));
 window.addEventListener('popstate', restoreReportVersion);
 restoreReportVersion();
+
+const typographyToggle = document.querySelector('#typography-toggle');
+const typographyPanel = document.querySelector('#typography-panel');
+
+function closeTypography(restoreFocus = false) {
+  typographyPanel.hidden = true;
+  typographyToggle.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) typographyToggle.focus({ preventScroll: true });
+}
+
+function openTypography(focusFirst = false) {
+  closeActions();
+  typographyPanel.hidden = false;
+  typographyToggle.setAttribute('aria-expanded', 'true');
+  if (focusFirst) typographyControls[0].element.focus({ preventScroll: true });
+}
+
+typographyToggle.addEventListener('click', event => {
+  if (typographyPanel.hidden) openTypography(event.detail === 0);
+  else closeTypography();
+});
+typographyToggle.addEventListener('keydown', event => {
+  if (event.key === 'ArrowDown') {
+    event.preventDefault();
+    openTypography(true);
+  }
+});
+document.querySelector('#typography-close').addEventListener('click', () => closeTypography(true));
+document.querySelector('#typography-reset').addEventListener('click', () => {
+  for (const control of typographyControls) control.element.value = String(control.defaultValue);
+  applyReportVersion(true);
+});
+document.addEventListener('pointerdown', event => {
+  if (!typographyPanel.hidden && !typographyPanel.contains(event.target) && !typographyToggle.contains(event.target)) closeTypography();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !typographyPanel.hidden) {
+    event.preventDefault();
+    closeTypography(true);
+  }
+});
+function closeTypographyOnFocusOut(event) {
+  const next = event.relatedTarget;
+  if (!typographyPanel.hidden && next && !typographyPanel.contains(next) && !typographyToggle.contains(next)) closeTypography();
+}
+typographyPanel.addEventListener('focusout', closeTypographyOnFocusOut);
+typographyToggle.addEventListener('focusout', closeTypographyOnFocusOut);
 
 let toastTimeout;
 function toast(message) {
