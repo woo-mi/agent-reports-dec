@@ -8,7 +8,7 @@
     <title>Agent Reports Dec</title>
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
     <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./app.css?v=version-selectors">
+    <link rel="stylesheet" href="./app.css?v=cedaa697">
     <link rel="stylesheet" href="./sidebar.css">
     <link rel="stylesheet" href="./report.css?v=version-selectors">
     <link rel="stylesheet" href="./charts.css">
@@ -21,25 +21,6 @@
     <div class="app-workspace">
       <header class="workspace-toolbar">
         <span class="workspace-label">Agent report</span>
-        <div class="report-version-controls" role="group" aria-label="Report version">
-          <label class="report-version-control" title="Content width">
-            <span aria-hidden="true">W:</span>
-            <select id="report-width" aria-label="Content width in pixels">
-              <option value="968" selected>968</option>
-              <option value="880">880</option>
-              <option value="720">720</option>
-              <option value="640">640</option>
-            </select>
-          </label>
-          <label class="report-version-control" title="Body text size">
-            <span aria-hidden="true">T:</span>
-            <select id="report-text-size" aria-label="Body text size in pixels">
-              <option value="20" selected>20</option>
-              <option value="18">18</option>
-              <option value="16">16</option>
-            </select>
-          </label>
-        </div>
         <div class="toolbar-actions">
           <button class="report-toolbar-button" id="share-report" aria-label="Share report link" title="Share report link"><img src="./assets/B5tBI.svg" width="18" height="18" alt=""></button>
           <button class="report-toolbar-button" id="report-more" aria-label="More report actions" aria-haspopup="menu" aria-expanded="false" aria-controls="report-actions-menu" title="More"><img src="./assets/iaFnN.svg" width="18" height="18" alt=""></button>
@@ -52,6 +33,25 @@
       <main class="report-canvas">
         <article id="report" tabindex="-1" aria-label="Customer Admin and Explorer Activity"></article>
       </main>
+    </div>
+    <div class="report-version-controls" role="group" aria-label="Report version">
+      <label class="report-version-control" title="Content width">
+        <span aria-hidden="true">W:</span>
+        <select id="report-width" aria-label="Content width in pixels">
+          <option value="968" selected>968</option>
+          <option value="880">880</option>
+          <option value="720">720</option>
+          <option value="640">640</option>
+        </select>
+      </label>
+      <label class="report-version-control" title="Body text size">
+        <span aria-hidden="true">T:</span>
+        <select id="report-text-size" aria-label="Body text size in pixels">
+          <option value="20" selected>20</option>
+          <option value="18">18</option>
+          <option value="16">16</option>
+        </select>
+      </label>
     </div>
     <div class="toast" id="toast" role="status" hidden></div>
     <noscript><p class="noscript-notice">Please enable JavaScript to view Agent Reports Dec.</p></noscript>
