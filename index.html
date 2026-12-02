@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="description" content="Agent Reports Dec — Customer Admin and Explorer Activity, using the 20px / 968px report layout.">
+    <title>Agent Reports Dec</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
+    <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./app.css">
+    <link rel="stylesheet" href="./report.css">
+    <link rel="stylesheet" href="./charts.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#report">Skip to report</a>
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Workspace sidebar"></aside>
+    <button class="sidebar-backdrop" aria-label="Close navigation" hidden></button>
+    <div class="app-workspace">
+      <header class="workspace-toolbar">
+        <button class="icon-button" id="sidebar-toggle" aria-controls="app-sidebar" aria-expanded="true" aria-label="Toggle sidebar"></button>
+        <a class="workspace-title" href="#report">Agent Reports Dec</a>
+        <span class="version-label">20px — 968px</span>
+        <div class="toolbar-actions">
+          <button class="icon-button" id="copy-link" aria-label="Copy report link" title="Copy report link"></button>
+          <button class="icon-button" id="print-report" aria-label="Print report" title="Print report"></button>
+        </div>
+      </header>
+      <main class="report-canvas">
+        <article id="report" tabindex="-1" aria-label="Customer Admin and Explorer Activity"></article>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+    <noscript><p class="noscript-notice">Please enable JavaScript to view Agent Reports Dec.</p></noscript>
+  </body>
+</html>
