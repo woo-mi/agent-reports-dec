@@ -113,7 +113,6 @@ function emailReportMarkup() {
       <ol class="report-actions">${priorities.map(([title, body], index) => `<li><span class="action-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h3>${title}</h3><p>${body}</p></div></li>`).join('')}</ol>
     </section>
     <footer class="email-report-footer">
-      <aside class="activity-reading-panel"><h4>How to read</h4><p>Recurrence = 7-day active users ÷ 30-day active users; undefined when the 30-day base is zero. Treat small user bases and zero activity cautiously.</p></aside>
       <a class="report-source email-full-report" href="?length=long" data-report-view="long">Read the full report <span aria-hidden="true">→</span></a>
     </footer>
   </div>`;
