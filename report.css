@@ -186,6 +186,11 @@
 .inactive-copy > h3:not([hidden]) + p,
 .report-actions li > div > h3 + p[hidden] + .report-source,
 .report-actions li > div > h3 + p { margin-top: 8px; }
+/* Combine with each copy block's 4px flex gap for 12px before source links. */
+.insight-copy > .report-source,
+.report-finding > div > .report-source,
+.inactive-copy > .report-source,
+.report-actions li > div > .report-source { margin-top: 8px; }
 .admin-comparison header > h3 + p { margin-top: 30px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 1000px) {
@@ -228,7 +233,7 @@
   .report-kpi { padding: 16px 12px; }
   .report-insight { grid-template-columns: minmax(0, 1fr) 160px; gap: 40px; }
   .report-methodology > div { grid-template-columns: 200px minmax(0, 1fr); gap: 24px; }
-  .admin-comparison header .report-source { display: block; margin: 4px 0 0; }
+  .admin-comparison header .report-source { display: block; margin: 12px 0 0; }
   .admin-table { min-width: 0; table-layout: fixed; }
   .admin-table th, .admin-table td { padding: 0 12px; }
   .admin-table th:first-child { width: 120px; }
