@@ -8,11 +8,11 @@
     <title>Agent Reports Dec</title>
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
     <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./app.css?v=54ce8822">
+    <link rel="stylesheet" href="./app.css?v=51160858">
     <link rel="stylesheet" href="./sidebar.css">
-    <link rel="stylesheet" href="./report.css?v=9953de57">
+    <link rel="stylesheet" href="./report.css?v=bb0a7262">
     <link rel="stylesheet" href="./charts.css?v=956c2bd2">
-    <script type="module" src="./app.js?v=9d0d7ed1"></script>
+    <script type="module" src="./app.js?v=5767128c"></script>
   </head>
   <body data-pet-version="v3" class="pet-sidebar-collapsed">
     <a class="skip-link" href="#report">Skip to report</a>
@@ -68,6 +68,11 @@
           <select class="typography-field" id="report-metric-weight" aria-label="Executive metrics weight"><option value="700">Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
         </div>
         <div class="typography-row">
+          <span>KPI card numbers</span>
+          <select class="typography-field" id="report-kpi-size" aria-label="KPI card numbers size in pixels"><option value="48">48</option><option value="34" selected>34</option><option value="32">32</option></select>
+          <select class="typography-field" id="report-kpi-weight" aria-label="KPI card numbers weight"><option value="700">Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
+        </div>
+        <div class="typography-row">
           <span>Section headings</span>
           <select class="typography-field" id="report-heading-size" aria-label="Section headings size in pixels"><option value="32">32</option><option value="30">30</option><option value="28" selected>28</option><option value="26">26</option><option value="24">24</option></select>
           <select class="typography-field" id="report-heading-weight" aria-label="Section headings weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
@@ -76,6 +81,10 @@
           <span>Body text</span>
           <select class="typography-field" id="report-text-size" aria-label="Body text size in pixels"><option value="24">24</option><option value="22">22</option><option value="20">20</option><option value="18">18</option><option value="16" selected>16</option></select>
           <select class="typography-field" id="report-body-weight" aria-label="Body text weight"><option value="700">Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
+        </div>
+        <div class="typography-switch-row">
+          <span id="report-glyphs-label">Number glyphs</span>
+          <button id="report-glyphs" class="typography-switch" type="button" role="switch" aria-checked="true" aria-labelledby="report-glyphs-label"><span class="glyphs-state" aria-hidden="true">On</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
         </div>
         <footer class="typography-panel-footer"><button id="typography-reset" type="button">Reset typography</button></footer>
       </section>

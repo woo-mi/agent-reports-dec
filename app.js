@@ -17,6 +17,7 @@ if (!location.hash && reportNavigation?.type !== 'back_forward') {
 
 const report = document.querySelector('#report');
 const widthSelector = document.querySelector('#report-width');
+const glyphToggle = document.querySelector('#report-glyphs');
 const widthOptions = [968, 880, 720, 640];
 const lengthButtons = [...document.querySelectorAll('.report-length-control [data-report-view]')];
 const lengthSections = [...report.querySelectorAll('[data-report-length]')];
@@ -52,6 +53,8 @@ const typographyControls = [
   { id: 'report-title-weight', param: 'titleWeight', variable: '--report-title-weight', options: weightOptions, defaultValue: 700 },
   { id: 'report-metric-size', param: 'metric', variable: '--report-metric-size', options: [28, 30, 32, 34, 36, 40], defaultValue: 34, unit: 'px' },
   { id: 'report-metric-weight', param: 'metricWeight', variable: '--report-metric-weight', options: weightOptions, defaultValue: 400 },
+  { id: 'report-kpi-size', param: 'kpi', variable: '--report-kpi-size', options: [32, 34, 48], defaultValue: 34, unit: 'px' },
+  { id: 'report-kpi-weight', param: 'kpiWeight', variable: '--report-kpi-weight', options: weightOptions, defaultValue: 400 },
   { id: 'report-heading-size', param: 'heading', variable: '--report-heading-size', options: [24, 26, 28, 30, 32], defaultValue: 28, unit: 'px' },
   { id: 'report-heading-weight', param: 'headingWeight', variable: '--report-heading-weight', options: weightOptions, defaultValue: 600 },
   { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [16, 18, 20, 22, 24], defaultValue: 16, unit: 'px' },
@@ -72,7 +75,12 @@ function applyReportVersion(updateUrl = false) {
     control.element.value = String(value);
     report.style.setProperty(control.variable, `${value}${control.unit || ''}`);
   }
+  report.dataset.kpiSize = document.getElementById('report-kpi-size').value;
+  const glyphs = glyphToggle.getAttribute('aria-checked') === 'false' ? 'off' : 'on';
+  report.dataset.glyphs = glyphs;
+  glyphToggle.querySelector('.glyphs-state').textContent = glyphs === 'on' ? 'On' : 'Off';
   const url = new URL(location.href);
+  url.searchParams.set('glyphs', glyphs);
   url.searchParams.set('w', width);
   url.searchParams.set('length', reportLength);
   for (const control of typographyControls) url.searchParams.set(control.param, control.element.value);
@@ -98,10 +106,15 @@ function restoreReportVersion() {
   for (const control of typographyControls) {
     control.element.value = String(validOption(params.get(control.param), control.options, control.defaultValue));
   }
+  glyphToggle.setAttribute('aria-checked', String(params.get('glyphs') !== 'off'));
   applyReportVersion();
 }
 
 widthSelector.addEventListener('change', () => applyReportVersion(true));
+glyphToggle.addEventListener('click', () => {
+  glyphToggle.setAttribute('aria-checked', String(glyphToggle.getAttribute('aria-checked') !== 'true'));
+  applyReportVersion(true);
+});
 for (const control of typographyControls) control.element.addEventListener('change', () => applyReportVersion(true));
 window.addEventListener('popstate', restoreReportVersion);
 restoreReportVersion();
@@ -164,6 +177,7 @@ typographyToggle.addEventListener('keydown', event => {
 document.querySelector('#typography-close').addEventListener('click', () => closeTypography(true));
 document.querySelector('#typography-reset').addEventListener('click', () => {
   for (const control of typographyControls) control.element.value = String(control.defaultValue);
+  glyphToggle.setAttribute('aria-checked', 'true');
   applyReportVersion(true);
 });
 document.addEventListener('pointerdown', event => {

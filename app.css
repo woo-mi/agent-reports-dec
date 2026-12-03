@@ -31,6 +31,13 @@
 .typography-row{min-height:40px;margin-top:4px;font-size:13px;line-height:18px}
 .typography-field{width:100%;height:32px;min-width:0;appearance:none;border:0;border-radius:8px;background:#f7f9fc;padding:0 8px;color:#333444;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer}
 .typography-field:hover,.typography-field:focus{outline:none;background:#e9edf4}
+.typography-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid #eef0f5;font-size:13px;line-height:18px}
+.typography-switch{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 0 4px 8px;border:0;border-radius:6px;background:transparent;color:#71717a;font-size:12px;font-weight:500;line-height:18px}
+.typography-switch:focus-visible{outline:none;background:#e9edf4}
+.typography-switch .switch-track{display:block;position:relative;width:32px;height:18px;border-radius:999px;background:#cbd2dc}
+.typography-switch .switch-thumb{display:block;position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.typography-switch[aria-checked="true"] .switch-track{background:#53566b}
+.typography-switch[aria-checked="true"] .switch-thumb{transform:translateX(14px)}
 .typography-panel-footer{margin-top:12px;padding-top:12px;border-top:1px solid #eef0f5}
 .typography-panel-footer button{border:0;border-radius:6px;background:transparent;padding:4px 0;color:#71717a;font-size:12px;line-height:18px}
 .typography-panel-footer button:hover,.typography-panel-footer button:focus{outline:none;color:#202124;text-decoration:underline;text-underline-offset:3px}
