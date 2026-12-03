@@ -127,7 +127,7 @@
 .report-actions li:first-child { padding-top: 0; }
 .report-actions li:last-child { padding-bottom: 0; }
 .report-actions li + li { border-top: 1px solid var(--report-divider); }
-.action-number { width: 32px; flex: 0 0 32px; font-variant-numeric: tabular-nums; }
+.action-number { width: 32px; flex: 0 0 32px; font-feature-settings: normal; font-variant-numeric: tabular-nums; }
 .report-actions li > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .report-actions p { color: var(--report-secondary); }
 .activity-card { border: 1px solid var(--report-border); border-radius: 12px; overflow: hidden; }
