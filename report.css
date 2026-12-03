@@ -81,7 +81,7 @@
 .report-insight { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 40px; align-items: center; padding: 16px 0; }
 .report-insight + .report-insight { border-top: 1px solid var(--report-divider); }
 .insight-copy { display: flex; flex-direction: column; gap: 4px; }
-.insight-copy h3 { color: #2f2f2f; }
+.insight-copy h3 { color: #2f2f2f; font-size: var(--report-insight-title-size, 16px); font-weight: var(--report-insight-title-weight, 600); }
 .insight-copy > p, .insight-metric > p:not(.executive-value) { color: var(--report-secondary); }
 .insight-metric > p:not(.executive-value) { line-height: 1.5; }
 .insight-metric .executive-value { color: #2f2f2f; font-size: var(--report-metric-size, 34px); line-height: 1.15; font-variant-numeric: tabular-nums; font-weight: var(--report-metric-weight, 400); }
