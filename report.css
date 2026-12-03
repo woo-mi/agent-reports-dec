@@ -14,7 +14,7 @@
   flex-direction: column;
   gap: 48px;
   padding-bottom: 40px;
-  border-bottom: 4px solid var(--report-secondary);
+  border-bottom: 1px solid var(--report-primary);
   min-width: 0;
   width: 100%;
   font-size: var(--report-body-size, 16px);
