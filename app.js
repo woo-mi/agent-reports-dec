@@ -65,12 +65,13 @@ const typographyControls = [
 ].map(control => ({ ...control, element: document.getElementById(control.id) }));
 const fontFamilies = {
   inter: 'Inter, Arial, sans-serif',
-  jetbrains: '"JetBrains Mono", monospace',
+  'instrument-serif': '"Instrument Serif", Georgia, serif',
+  'source-serif-4': '"Source Serif 4", Georgia, serif',
 };
 const fontControls = [
-  { id: 'report-title-font', param: 'titleFont', variable: '--report-title-font' },
-  { id: 'report-heading-font', param: 'headingFont', variable: '--report-heading-font' },
-].map(control => ({ ...control, element: document.getElementById(control.id) }));
+  { id: 'report-title-font', param: 'titleFont', variable: '--report-title-font', weightId: 'report-title-weight' },
+  { id: 'report-heading-font', param: 'headingFont', variable: '--report-heading-font', weightId: 'report-heading-weight' },
+].map(control => ({ ...control, element: document.getElementById(control.id), weightElement: document.getElementById(control.weightId) }));
 const validFont = value => Object.hasOwn(fontFamilies, value) ? value : 'inter';
 
 function validOption(value, options, fallback) {
@@ -82,16 +83,23 @@ function applyReportVersion(updateUrl = false) {
   const width = validOption(widthSelector.value, widthOptions, 968);
   widthSelector.value = String(width);
   report.style.setProperty('--content-width', `${width}px`);
+  for (const control of fontControls) {
+    const value = validFont(control.element.value);
+    const regularOnly = value === 'instrument-serif';
+    control.element.value = value;
+    for (const option of control.weightElement.options) {
+      option.disabled = regularOnly && option.value !== '400';
+      option.hidden = option.disabled;
+    }
+    control.weightElement.disabled = regularOnly;
+    if (regularOnly) control.weightElement.value = '400';
+    report.style.setProperty(control.variable, fontFamilies[value]);
+    report.dataset[control.param] = value;
+  }
   for (const control of typographyControls) {
     const value = validOption(control.element.value, control.options, control.defaultValue);
     control.element.value = String(value);
     report.style.setProperty(control.variable, `${value}${control.unit || ''}`);
-  }
-  for (const control of fontControls) {
-    const value = validFont(control.element.value);
-    control.element.value = value;
-    report.style.setProperty(control.variable, fontFamilies[value]);
-    report.dataset[control.param] = value;
   }
   report.dataset.kpiSize = document.getElementById('report-kpi-size').value;
   const glyphs = glyphToggle.getAttribute('aria-checked') === 'false' ? 'off' : 'on';

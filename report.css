@@ -1,7 +1,5 @@
-@font-face { font-family: 'JetBrains Mono'; src: url('./assets/JetBrainsMono-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'JetBrains Mono'; src: url('./assets/JetBrainsMono-Medium.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: 'JetBrains Mono'; src: url('./assets/JetBrainsMono-SemiBold.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
-@font-face { font-family: 'JetBrains Mono'; src: url('./assets/JetBrainsMono-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('./assets/InstrumentSerif-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('./assets/SourceSerif4Variable-Roman.woff2') format('woff2'); font-weight: 200 900; font-style: normal; font-display: swap; }
 .report-document {
   --report-primary: #202124;
   --report-secondary: #6b6b6b;
@@ -41,7 +39,8 @@
 .report-document h1, .report-document h2, .report-document h3, .report-document h4, .report-document p, .report-document ul, .report-document ol, .report-document dl, .report-document dd { margin: 0; }
 .report-document h1 { font-family: var(--report-title-font, Inter, Arial, sans-serif); font-size: var(--report-title-size, 40px); line-height: 1.5; font-weight: var(--report-title-weight, 700); overflow-wrap: anywhere; }
 .report-document h2 { font-family: var(--report-heading-font, Inter, Arial, sans-serif); font-size: var(--report-heading-size, 28px); line-height: 1.4; font-weight: var(--report-heading-weight, 600); overflow-wrap: anywhere; }
-#report[data-title-font="jetbrains"] h1, #report[data-heading-font="jetbrains"] h2 { font-feature-settings: normal; }
+#report[data-title-font="instrument-serif"] h1, #report[data-heading-font="instrument-serif"] h2,
+#report[data-title-font="source-serif-4"] h1, #report[data-heading-font="source-serif-4"] h2 { font-feature-settings: normal; font-synthesis: none; font-optical-sizing: auto; }
 .report-document h3 { font-size: var(--report-body-size, 16px); line-height: 1.4; font-weight: 600; }
 .report-document strong { font-weight: max(600, var(--report-body-weight, 400)); }
 .report-document [id] { scroll-margin-top: 96px; }
