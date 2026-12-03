@@ -63,7 +63,7 @@
 .report-sections { display: flex; flex-direction: column; gap: 72px; width: 100%; }
 .report-section { display: flex; flex-direction: column; gap: 16px; min-width: 0; width: 100%; }
 .report-section-heading { display: flex; flex-direction: column; gap: 8px; min-width: 0; break-inside: avoid; break-after: avoid; }
-.report-section-label { color: #80808b; font-size: var(--report-label-size, 14px); font-weight: var(--report-label-weight, 400); line-height: 20px; }
+.report-section-label { color: #9999a3; font-size: var(--report-label-size, 14px); font-weight: var(--report-label-weight, 400); line-height: 20px; }
 #report[data-labels="off"] .report-section-label { display: none; }
 .overview-section { gap: 24px; }
 .report-takeaways { border: .5px solid #dbdfe9; border-radius: 10px; padding: 12px; list-style: none; display: flex; flex-direction: column; gap: 20px; color: #0d0d0d; }
