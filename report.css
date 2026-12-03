@@ -192,6 +192,7 @@
   .report-document { gap: 56px; }
   .report-document h1 { line-height: 1.3; }
   .report-title-ending { display: block; }
+  #report[data-title-font="literata"] .report-title-ending { display: inline; }
   .report-header { display: flex; flex-direction: column; gap: 20px; }
   .report-metadata { width: 100%; padding-left: 0; flex-direction: column; align-items: flex-start; gap: 8px; }
   .metadata-details { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
