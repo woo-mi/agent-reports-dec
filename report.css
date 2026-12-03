@@ -52,7 +52,7 @@
 .report-document h3 { font-size: var(--report-body-size, 16px); line-height: 1.4; font-weight: 600; }
 .report-document strong { font-weight: max(600, var(--report-body-weight, 400)); }
 .report-document [id] { scroll-margin-top: 96px; }
-.report-source { color: var(--report-link); text-decoration: none; font-size: 16px; font-weight: 400; line-height: 1.65; width: fit-content; display: inline-block; }
+.report-source { color: var(--report-link); text-decoration: none; font-size: var(--report-link-size, 16px); font-weight: var(--report-link-weight, 400); line-height: 1.65; width: fit-content; display: inline-block; }
 .report-source:hover { text-decoration: underline; text-underline-offset: 3px; }
 .report-document :focus-visible { outline: 2px solid var(--report-link); outline-offset: 4px; }
 .report-header { width: 100%; padding-bottom: 40px; border-bottom: 1px solid #dedede; }

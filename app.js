@@ -66,6 +66,8 @@ const typographyControls = [
   { id: 'report-label-weight', param: 'labelWeight', variable: '--report-label-weight', options: weightOptions, defaultValue: 400 },
   { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [14, 16, 18, 20, 22, 24], defaultValue: 16, unit: 'px' },
   { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
+  { id: 'report-link-size', param: 'link', variable: '--report-link-size', options: [12, 13, 14, 16, 18, 20], defaultValue: 16, unit: 'px' },
+  { id: 'report-link-weight', param: 'linkWeight', variable: '--report-link-weight', options: weightOptions, defaultValue: 400 },
 ].map(control => ({ ...control, element: document.getElementById(control.id) }));
 const fontFamilies = {
   inter: 'Inter, Arial, sans-serif',
