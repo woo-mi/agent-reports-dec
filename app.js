@@ -18,6 +18,7 @@ if (!location.hash && reportNavigation?.type !== 'back_forward') {
 const report = document.querySelector('#report');
 const widthSelector = document.querySelector('#report-width');
 const glyphToggle = document.querySelector('#report-glyphs');
+const labelsToggle = document.querySelector('#report-labels');
 const widthOptions = [968, 880, 720, 640];
 const lengthButtons = [...document.querySelectorAll('.report-length-control [data-report-view]')];
 const lengthSections = [...report.querySelectorAll('[data-report-length]')];
@@ -81,8 +82,12 @@ function applyReportVersion(updateUrl = false) {
   const glyphs = glyphToggle.getAttribute('aria-checked') === 'false' ? 'off' : 'on';
   report.dataset.glyphs = glyphs;
   glyphToggle.querySelector('.glyphs-state').textContent = glyphs === 'on' ? 'On' : 'Off';
+  const labels = labelsToggle.getAttribute('aria-checked') === 'false' ? 'off' : 'on';
+  report.dataset.labels = labels;
+  labelsToggle.querySelector('.labels-state').textContent = labels === 'on' ? 'On' : 'Off';
   const url = new URL(location.href);
   url.searchParams.set('glyphs', glyphs);
+  url.searchParams.set('labels', labels);
   url.searchParams.set('w', width);
   url.searchParams.set('length', reportLength);
   for (const control of typographyControls) url.searchParams.set(control.param, control.element.value);
@@ -109,12 +114,17 @@ function restoreReportVersion() {
     control.element.value = String(validOption(params.get(control.param), control.options, control.defaultValue));
   }
   glyphToggle.setAttribute('aria-checked', String(params.get('glyphs') !== 'off'));
+  labelsToggle.setAttribute('aria-checked', String(params.get('labels') !== 'off'));
   applyReportVersion();
 }
 
 widthSelector.addEventListener('change', () => applyReportVersion(true));
 glyphToggle.addEventListener('click', () => {
   glyphToggle.setAttribute('aria-checked', String(glyphToggle.getAttribute('aria-checked') !== 'true'));
+  applyReportVersion(true);
+});
+labelsToggle.addEventListener('click', () => {
+  labelsToggle.setAttribute('aria-checked', String(labelsToggle.getAttribute('aria-checked') !== 'true'));
   applyReportVersion(true);
 });
 for (const control of typographyControls) control.element.addEventListener('change', () => applyReportVersion(true));
@@ -180,6 +190,7 @@ document.querySelector('#typography-close').addEventListener('click', () => clos
 document.querySelector('#typography-reset').addEventListener('click', () => {
   for (const control of typographyControls) control.element.value = String(control.defaultValue);
   glyphToggle.setAttribute('aria-checked', 'true');
+  labelsToggle.setAttribute('aria-checked', 'true');
   applyReportVersion(true);
 });
 document.addEventListener('pointerdown', event => {
