@@ -12,7 +12,7 @@
   color: var(--report-primary);
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 48px;
   min-width: 0;
   width: 100%;
   font-size: var(--report-body-size, 16px);
@@ -77,7 +77,7 @@
 .report-kpi h3 { font-size: var(--report-kpi-title-size, 16px); font-weight: var(--report-kpi-title-weight, 600); line-height: 1.25; color: #262626; }
 .kpi-heading p { color: var(--report-secondary); font-size: 13px; font-weight: 400; line-height: 16px; }
 .report-kpi .kpi-value { font-size: var(--report-kpi-size, 32px); line-height: 1.15; font-weight: var(--report-kpi-weight, 400); font-variant-numeric: tabular-nums; margin-top: auto; color: #262626; }
-#report-long > .report-section + .report-section { margin-top: calc(40px - var(--report-section-gap)); padding-top: 40px; border-top: 1px solid #dedede; }
+#report-long > .report-section + .report-section { margin-top: calc(40px - var(--report-section-gap)); padding-top: 48px; border-top: 1px solid #dedede; }
 .executive-section > .report-section-heading h2 { letter-spacing: -.3px; line-height: 1.36; color: #24242a; }
 .report-insight { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 40px; align-items: center; padding: 16px 0; }
 .report-insight:first-child { padding-top: 0; }
