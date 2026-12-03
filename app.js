@@ -63,6 +63,15 @@ const typographyControls = [
   { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [16, 18, 20, 22, 24], defaultValue: 16, unit: 'px' },
   { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
 ].map(control => ({ ...control, element: document.getElementById(control.id) }));
+const fontFamilies = {
+  inter: 'Inter, Arial, sans-serif',
+  jetbrains: '"JetBrains Mono", monospace',
+};
+const fontControls = [
+  { id: 'report-title-font', param: 'titleFont', variable: '--report-title-font' },
+  { id: 'report-heading-font', param: 'headingFont', variable: '--report-heading-font' },
+].map(control => ({ ...control, element: document.getElementById(control.id) }));
+const validFont = value => Object.hasOwn(fontFamilies, value) ? value : 'inter';
 
 function validOption(value, options, fallback) {
   const number = Number(value);
@@ -78,6 +87,12 @@ function applyReportVersion(updateUrl = false) {
     control.element.value = String(value);
     report.style.setProperty(control.variable, `${value}${control.unit || ''}`);
   }
+  for (const control of fontControls) {
+    const value = validFont(control.element.value);
+    control.element.value = value;
+    report.style.setProperty(control.variable, fontFamilies[value]);
+    report.dataset[control.param] = value;
+  }
   report.dataset.kpiSize = document.getElementById('report-kpi-size').value;
   const glyphs = glyphToggle.getAttribute('aria-checked') === 'false' ? 'off' : 'on';
   report.dataset.glyphs = glyphs;
@@ -91,6 +106,7 @@ function applyReportVersion(updateUrl = false) {
   url.searchParams.set('w', width);
   url.searchParams.set('length', reportLength);
   for (const control of typographyControls) url.searchParams.set(control.param, control.element.value);
+  for (const control of fontControls) url.searchParams.set(control.param, control.element.value);
   if (updateUrl) history.replaceState(null, '', url);
   for (const link of report.querySelectorAll('a[data-report-view]')) {
     const linkUrl = new URL(url);
@@ -113,6 +129,7 @@ function restoreReportVersion() {
   for (const control of typographyControls) {
     control.element.value = String(validOption(params.get(control.param), control.options, control.defaultValue));
   }
+  for (const control of fontControls) control.element.value = validFont(params.get(control.param));
   glyphToggle.setAttribute('aria-checked', String(params.get('glyphs') !== 'off'));
   labelsToggle.setAttribute('aria-checked', String(params.get('labels') !== 'off'));
   applyReportVersion();
@@ -128,6 +145,7 @@ labelsToggle.addEventListener('click', () => {
   applyReportVersion(true);
 });
 for (const control of typographyControls) control.element.addEventListener('change', () => applyReportVersion(true));
+for (const control of fontControls) control.element.addEventListener('change', () => applyReportVersion(true));
 window.addEventListener('popstate', restoreReportVersion);
 restoreReportVersion();
 
@@ -189,6 +207,7 @@ typographyToggle.addEventListener('keydown', event => {
 document.querySelector('#typography-close').addEventListener('click', () => closeTypography(true));
 document.querySelector('#typography-reset').addEventListener('click', () => {
   for (const control of typographyControls) control.element.value = String(control.defaultValue);
+  for (const control of fontControls) control.element.value = 'inter';
   glyphToggle.setAttribute('aria-checked', 'true');
   labelsToggle.setAttribute('aria-checked', 'true');
   applyReportVersion(true);
