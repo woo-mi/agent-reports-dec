@@ -8,7 +8,7 @@
     <title>Agent Reports Dec</title>
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
     <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./app.css?v=efa3db47">
+    <link rel="stylesheet" href="./app.css?v=554edc1b">
     <link rel="stylesheet" href="./sidebar.css">
     <link rel="stylesheet" href="./report.css?v=d28b3c6c">
     <link rel="stylesheet" href="./charts.css?v=956c2bd2">
@@ -56,15 +56,12 @@
           <h2 id="typography-heading">Typography</h2>
           <button id="typography-close" class="typography-close" type="button" aria-label="Close typography controls"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
         </header>
-        <div class="typography-columns" aria-hidden="true"><span>Style</span><span>Size</span><span>Weight</span></div>
+        <div class="typography-columns" aria-hidden="true"><span>Style</span><span>Size</span><span>Weight</span><span>Font</span></div>
         <div class="typography-row">
           <span>Report title</span>
           <select class="typography-field" id="report-title-size" aria-label="Report title size in pixels"><option value="48">48</option><option value="44">44</option><option value="40" selected>40</option><option value="36">36</option><option value="32">32</option></select>
           <select class="typography-field" id="report-title-weight" aria-label="Report title weight"><option value="700" selected>Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
-        </div>
-        <div class="typography-font-row">
-          <label for="report-title-font">Font</label>
-          <select class="typography-field" id="report-title-font" aria-label="Report title font"><option value="inter" selected>Inter</option><option value="instrument-serif">Instrument Serif</option><option value="source-serif-4">Source Serif 4</option><option value="newsreader">Newsreader</option><option value="literata">Literata</option><option value="ibm-plex-serif">IBM Plex Serif</option></select>
+          <select class="typography-field typography-font-field" id="report-title-font" aria-label="Report title font"><option value="inter" selected>Inter</option><option value="instrument-serif">Instrument Serif</option><option value="source-serif-4">Source Serif 4</option><option value="newsreader">Newsreader</option><option value="literata">Literata</option><option value="ibm-plex-serif">IBM Plex Serif</option></select>
         </div>
         <div class="typography-row">
           <span>Executive metrics</span>
@@ -85,10 +82,7 @@
           <span>Section headings</span>
           <select class="typography-field" id="report-heading-size" aria-label="Section headings size in pixels"><option value="32">32</option><option value="30">30</option><option value="28" selected>28</option><option value="26">26</option><option value="24">24</option></select>
           <select class="typography-field" id="report-heading-weight" aria-label="Section headings weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
-        </div>
-        <div class="typography-font-row">
-          <label for="report-heading-font">Font</label>
-          <select class="typography-field" id="report-heading-font" aria-label="Section headings font"><option value="inter" selected>Inter</option><option value="instrument-serif">Instrument Serif</option><option value="source-serif-4">Source Serif 4</option><option value="newsreader">Newsreader</option><option value="literata">Literata</option><option value="ibm-plex-serif">IBM Plex Serif</option></select>
+          <select class="typography-field typography-font-field" id="report-heading-font" aria-label="Section headings font"><option value="inter" selected>Inter</option><option value="instrument-serif">Instrument Serif</option><option value="source-serif-4">Source Serif 4</option><option value="newsreader">Newsreader</option><option value="literata">Literata</option><option value="ibm-plex-serif">IBM Plex Serif</option></select>
         </div>
         <div class="typography-row">
           <span>Section labels</span>
