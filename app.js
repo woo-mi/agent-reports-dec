@@ -24,6 +24,7 @@ const dividerControls = [
   { id: 'report-sub-dividers', param: 'subDividers', stateSelector: '.sub-dividers-state' },
 ].map(control => ({ ...control, element: document.getElementById(control.id) }));
 const widthOptions = [968, 880, 720, 640];
+const defaultContentWidth = 640;
 const lengthButtons = [...document.querySelectorAll('.report-length-control [data-report-view]')];
 const lengthSections = [...report.querySelectorAll('[data-report-length]')];
 const lengthOptions = ['email', 'short', 'mid', 'long'];
@@ -54,7 +55,7 @@ function lengthForHash(fallback) {
 }
 const weightOptions = [700, 600, 500, 400];
 const typographyControls = [
-  { id: 'report-title-size', param: 'title', variable: '--report-title-size', options: [32, 36, 40, 44, 48], defaultValue: 44, unit: 'px' },
+  { id: 'report-title-size', param: 'title', variable: '--report-title-size', options: [32, 36, 40, 44, 48], defaultValue: 48, unit: 'px' },
   { id: 'report-title-weight', param: 'titleWeight', variable: '--report-title-weight', options: weightOptions, defaultValue: 700 },
   { id: 'report-metric-size', param: 'metric', variable: '--report-metric-size', options: [28, 30, 32, 34, 36, 40, 48], defaultValue: 32, unit: 'px' },
   { id: 'report-metric-weight', param: 'metricWeight', variable: '--report-metric-weight', options: weightOptions, defaultValue: 500 },
@@ -70,7 +71,7 @@ const typographyControls = [
   { id: 'report-label-weight', param: 'labelWeight', variable: '--report-label-weight', options: weightOptions, defaultValue: 600 },
   { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [14, 16, 18, 20, 22, 24], defaultValue: 18, unit: 'px' },
   { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
-  { id: 'report-link-size', param: 'link', variable: '--report-link-size', options: [12, 13, 14, 16, 18, 20], defaultValue: 16, unit: 'px' },
+  { id: 'report-link-size', param: 'link', variable: '--report-link-size', options: [12, 13, 14, 16, 18, 20], defaultValue: 14, unit: 'px' },
   { id: 'report-link-weight', param: 'linkWeight', variable: '--report-link-weight', options: weightOptions, defaultValue: 400 },
 ].map(control => ({ ...control, element: document.getElementById(control.id) }));
 const fontFamilies = {
@@ -101,7 +102,7 @@ let savedDrafts = readSavedDrafts();
 function normalizeDraftSettings(raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
   const settings = {
-    w: String(validOption(raw.w, widthOptions, 968)),
+    w: String(validOption(raw.w, widthOptions, defaultContentWidth)),
     length: lengthOptions.includes(raw.length) ? raw.length : 'long',
     glyphs: raw.glyphs === 'off' ? 'off' : 'on',
     labels: raw.labels === 'on' ? 'on' : 'off',
@@ -248,7 +249,7 @@ window.addEventListener('storage', event => {
 });
 
 function applyReportVersion(updateUrl = false) {
-  const width = validOption(widthSelector.value, widthOptions, 968);
+  const width = validOption(widthSelector.value, widthOptions, defaultContentWidth);
   widthSelector.value = String(width);
   report.style.setProperty('--content-width', `${width}px`);
   for (const control of fontControls) {
@@ -303,7 +304,7 @@ function applyReportVersion(updateUrl = false) {
 
 function restoreReportVersion() {
   const params = new URLSearchParams(location.search);
-  widthSelector.value = String(validOption(params.get('w'), widthOptions, 968));
+  widthSelector.value = String(validOption(params.get('w'), widthOptions, defaultContentWidth));
   const requestedLength = lengthOptions.includes(params.get('length')) ? params.get('length') : 'long';
   renderReportLength(lengthForHash(requestedLength));
   if (reportLength !== requestedLength) {

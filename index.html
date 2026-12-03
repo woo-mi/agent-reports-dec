@@ -4,15 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Agent Reports Dec — Customer Admin and Explorer Activity, using the 16px / 968px report layout.">
+    <meta name="description" content="Agent Reports Dec — Customer Admin and Explorer Activity, using the 18px / 640px report layout.">
     <title>Agent Reports Dec</title>
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
     <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./app.css?v=37354a0c">
+    <link rel="stylesheet" href="./app.css?v=ea059068">
     <link rel="stylesheet" href="./sidebar.css">
-    <link rel="stylesheet" href="./report.css?v=f0a9c417">
+    <link rel="stylesheet" href="./report.css?v=0a5fbbe4">
     <link rel="stylesheet" href="./charts.css?v=956c2bd2">
-    <script type="module" src="./app.js?v=1d53aaef"></script>
+    <script type="module" src="./app.js?v=4badceab"></script>
   </head>
   <body data-pet-version="v3" class="pet-sidebar-collapsed">
     <a class="skip-link" href="#report">Skip to report</a>
@@ -44,10 +44,10 @@
       <label class="report-version-control" title="Content width">
         <span aria-hidden="true">W:</span>
         <select id="report-width" aria-label="Content width in pixels">
-          <option value="968" selected>968</option>
+          <option value="968">968</option>
           <option value="880">880</option>
           <option value="720">720</option>
-          <option value="640">640</option>
+          <option value="640" selected>640</option>
         </select>
       </label>
       <button class="report-version-control typography-toggle" id="typography-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="typography-panel">Typography</button>
@@ -59,7 +59,7 @@
         <div class="typography-columns" aria-hidden="true"><span>Style</span><span>Size</span><span>Weight</span><span>Font</span></div>
         <div class="typography-row">
           <span>Report title</span>
-          <select class="typography-field" id="report-title-size" aria-label="Report title size in pixels"><option value="48">48</option><option value="44" selected>44</option><option value="40">40</option><option value="36">36</option><option value="32">32</option></select>
+          <select class="typography-field" id="report-title-size" aria-label="Report title size in pixels"><option value="48" selected>48</option><option value="44">44</option><option value="40">40</option><option value="36">36</option><option value="32">32</option></select>
           <select class="typography-field" id="report-title-weight" aria-label="Report title weight"><option value="700" selected>Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
           <select class="typography-field typography-font-field" id="report-title-font" aria-label="Report title font"><option value="inter">Inter</option><option value="instrument-serif">Instrument Serif</option><option value="source-serif-4">Source Serif 4</option><option value="newsreader">Newsreader</option><option value="literata" selected>Literata</option><option value="ibm-plex-serif">IBM Plex Serif</option></select>
         </div>
@@ -101,7 +101,7 @@
         </div>
         <div class="typography-row">
           <span>Link text</span>
-          <select class="typography-field" id="report-link-size" aria-label="Link text size in pixels"><option value="20">20</option><option value="18">18</option><option value="16" selected>16</option><option value="14">14</option><option value="13">13</option><option value="12">12</option></select>
+          <select class="typography-field" id="report-link-size" aria-label="Link text size in pixels"><option value="20">20</option><option value="18">18</option><option value="16">16</option><option value="14" selected>14</option><option value="13">13</option><option value="12">12</option></select>
           <select class="typography-field" id="report-link-weight" aria-label="Link text weight"><option value="700">Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
         </div>
         <div class="typography-switch-row">
