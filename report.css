@@ -170,7 +170,7 @@
 @media (max-width: 700px) {
   .report-document h1 { line-height: 1.25; }
   .report-header { display: flex; flex-direction: column; gap: 16px; }
-  .report-metadata { padding-left: 0; flex-direction: column; align-items: flex-start; }
+  .report-metadata { padding-left: 0; }
   .report-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .report-insight { gap: 24px; grid-template-columns: minmax(0, 1fr) 128px; }
   .report-methodology > div { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -199,8 +199,7 @@
   .report-title-ending { display: block; }
   #report[data-title-font="literata"] .report-title-ending { display: inline; }
   .report-header { display: flex; flex-direction: column; gap: 20px; }
-  .report-metadata { width: 100%; padding-left: 0; flex-direction: column; align-items: flex-start; gap: 8px; }
-  .metadata-details { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; }
+  .report-metadata { width: 100%; padding-left: 0; }
   .metadata-email-prefix { display: none; }
   .report-takeaways { line-height: 1.45; }
   .report-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
