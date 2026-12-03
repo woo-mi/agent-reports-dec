@@ -52,6 +52,8 @@
 .metadata-item span { overflow-wrap: anywhere; }
 .report-sections { display: flex; flex-direction: column; gap: 72px; width: 100%; }
 .report-section { display: flex; flex-direction: column; gap: 16px; min-width: 0; width: 100%; }
+.report-section-heading { display: flex; flex-direction: column; gap: 8px; min-width: 0; break-inside: avoid; break-after: avoid; }
+.report-section-label { color: var(--report-secondary); font-size: var(--report-label-size, 14px); font-weight: var(--report-label-weight, 400); line-height: 20px; }
 .overview-section { gap: 24px; }
 .report-takeaways { border: .5px solid #dbdfe9; border-radius: 10px; padding: 12px; list-style: none; display: flex; flex-direction: column; gap: 20px; color: #0d0d0d; }
 .report-takeaways li { display: flex; gap: 10px; align-items: flex-start; }
@@ -63,7 +65,7 @@
 .report-kpi h3 { font-size: 16px; line-height: 1.25; color: #262626; }
 .kpi-heading p { color: var(--report-secondary); font-size: 13px; font-weight: 400; line-height: 16px; }
 .report-kpi .kpi-value { font-size: var(--report-kpi-size, 32px); line-height: 1.15; font-weight: var(--report-kpi-weight, 400); font-variant-numeric: tabular-nums; margin-top: auto; color: #262626; }
-.executive-section > h2 { letter-spacing: -.3px; line-height: 1.36; color: #24242a; }
+.executive-section > .report-section-heading h2 { letter-spacing: -.3px; line-height: 1.36; color: #24242a; }
 .report-insight { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 40px; align-items: center; padding: 16px 0; }
 .report-insight + .report-insight { border-top: 1px solid var(--report-divider); }
 .insight-copy { display: flex; flex-direction: column; gap: 4px; }
@@ -72,7 +74,7 @@
 .insight-metric > p:not(.executive-value) { line-height: 1.5; }
 .insight-metric .executive-value { color: #2f2f2f; font-size: var(--report-metric-size, 34px); line-height: 1.15; font-variant-numeric: tabular-nums; font-weight: var(--report-metric-weight, 400); }
 .coverage-section { gap: 32px; }
-.coverage-section > h2 { line-height: 1.36; }
+.coverage-section > .report-section-heading h2 { line-height: 1.36; }
 .coverage-subsections { display: flex; flex-direction: column; gap: 40px; }
 .report-chart-section { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 .chart-introduction { display: flex; flex-direction: column; gap: 4px; }
