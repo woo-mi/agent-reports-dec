@@ -13,6 +13,8 @@
   display: flex;
   flex-direction: column;
   gap: 48px;
+  padding-bottom: 40px;
+  border-bottom: 4px solid var(--report-secondary);
   min-width: 0;
   width: 100%;
   font-size: var(--report-body-size, 16px);
@@ -184,7 +186,7 @@
 .inactive-copy > h3:not([hidden]) + p,
 .report-actions li > div > h3 + p[hidden] + .report-source,
 .report-actions li > div > h3 + p { margin-top: 8px; }
-.admin-comparison header > h3 + p { margin-top: 6px; }
+.admin-comparison header > h3 + p { margin-top: 30px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 1000px) {
   .report-methodology > div { grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); }

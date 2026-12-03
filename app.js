@@ -86,6 +86,156 @@ function validOption(value, options, fallback) {
   return options.includes(number) ? number : fallback;
 }
 
+const draftStorageKey = 'agent-reports-dec.saved-drafts.v1';
+const draftList = document.getElementById('typography-drafts');
+const draftHint = document.getElementById('typography-drafts-hint');
+let savedDrafts = readSavedDrafts();
+
+function normalizeDraftSettings(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const settings = {
+    w: String(validOption(raw.w, widthOptions, 968)),
+    length: lengthOptions.includes(raw.length) ? raw.length : 'long',
+    glyphs: raw.glyphs === 'off' ? 'off' : 'on',
+    labels: raw.labels === 'off' ? 'off' : 'on',
+  };
+  for (const control of typographyControls) settings[control.param] = String(validOption(raw[control.param], control.options, control.defaultValue));
+  for (const control of fontControls) {
+    settings[control.param] = validFont(raw[control.param]);
+    if (settings[control.param] === 'instrument-serif') {
+      const weight = typographyControls.find(item => item.id === control.weightId);
+      settings[weight.param] = '400';
+    }
+  }
+  return settings;
+}
+
+function currentDraftSettings() {
+  const settings = { w: widthSelector.value, length: reportLength, glyphs: report.dataset.glyphs, labels: report.dataset.labels };
+  for (const control of [...typographyControls, ...fontControls]) settings[control.param] = control.element.value;
+  return normalizeDraftSettings(settings);
+}
+
+function readSavedDrafts() {
+  const empty = { version: 1, nextNumber: 1, drafts: [] };
+  try {
+    const data = JSON.parse(localStorage.getItem(draftStorageKey) || 'null');
+    if (data?.version !== 1 || !Array.isArray(data.drafts)) return empty;
+    const ids = new Set();
+    const drafts = data.drafts.flatMap(draft => {
+      if (!Number.isSafeInteger(draft?.id) || draft.id < 1 || ids.has(draft.id)) return [];
+      const settings = normalizeDraftSettings(draft.settings);
+      if (!settings) return [];
+      ids.add(draft.id);
+      return [{ id: draft.id, settings }];
+    });
+    const nextNumber = Math.max(Number.isSafeInteger(data.nextNumber) ? data.nextNumber : 1, ...drafts.map(draft => draft.id + 1), 1);
+    return { version: 1, nextNumber, drafts };
+  } catch {
+    return empty;
+  }
+}
+
+function persistSavedDrafts(next, failureMessage) {
+  try {
+    localStorage.setItem(draftStorageKey, JSON.stringify(next));
+    savedDrafts = next;
+    renderSavedDrafts();
+    return true;
+  } catch {
+    toast(failureMessage);
+    return false;
+  }
+}
+
+function renderSavedDrafts() {
+  const focusedLabel = draftList.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null;
+  const current = JSON.stringify(currentDraftSettings());
+  draftList.replaceChildren();
+  for (const draft of savedDrafts.drafts) {
+    const name = `Draft ${draft.id}`;
+    const tag = document.createElement('span');
+    tag.className = 'typography-draft';
+    const load = document.createElement('button');
+    load.type = 'button';
+    load.className = 'typography-draft-apply';
+    load.dataset.draftId = String(draft.id);
+    load.textContent = name;
+    load.setAttribute('aria-label', `Load ${name}`);
+    load.setAttribute('aria-pressed', String(JSON.stringify(draft.settings) === current));
+    load.title = `${draft.settings.length[0].toUpperCase()}${draft.settings.length.slice(1)} · ${draft.settings.w}px wide · ${draft.settings.t}px body`;
+    load.addEventListener('click', () => loadSavedDraft(draft.id));
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'typography-draft-remove';
+    remove.textContent = '×';
+    remove.setAttribute('aria-label', `Remove ${name}`);
+    remove.addEventListener('click', () => removeSavedDraft(draft.id));
+    tag.append(load, remove);
+    draftList.append(tag);
+  }
+  draftList.hidden = savedDrafts.drafts.length === 0;
+  draftHint.hidden = draftList.hidden;
+  if (focusedLabel) {
+    const target = [...draftList.querySelectorAll('button')].find(button => button.getAttribute('aria-label') === focusedLabel);
+    (target || document.getElementById('typography-save-draft')).focus({ preventScroll: true });
+  }
+}
+
+function saveCurrentDraft() {
+  savedDrafts = readSavedDrafts();
+  const settings = currentDraftSettings();
+  const existing = savedDrafts.drafts.find(draft => JSON.stringify(draft.settings) === JSON.stringify(settings));
+  if (existing) {
+    renderSavedDrafts();
+    toast(`These settings are already saved as Draft ${existing.id}`);
+    return;
+  }
+  const id = savedDrafts.nextNumber;
+  const next = { version: 1, nextNumber: id + 1, drafts: [...savedDrafts.drafts, { id, settings }] };
+  if (persistSavedDrafts(next, 'Couldn’t save this draft in this browser. Please try again.')) toast(`Draft ${id} saved`);
+}
+
+function loadSavedDraft(id) {
+  savedDrafts = readSavedDrafts();
+  const draft = savedDrafts.drafts.find(item => item.id === id);
+  if (!draft) {
+    renderSavedDrafts();
+    toast('This draft is no longer available');
+    return;
+  }
+  const settings = draft.settings;
+  const lengthChanged = reportLength !== settings.length;
+  widthSelector.value = settings.w;
+  for (const control of [...typographyControls, ...fontControls]) control.element.value = settings[control.param];
+  glyphToggle.setAttribute('aria-checked', String(settings.glyphs === 'on'));
+  labelsToggle.setAttribute('aria-checked', String(settings.labels === 'on'));
+  renderReportLength(settings.length);
+  const url = new URL(location.href);
+  url.hash = '';
+  history.replaceState(null, '', url);
+  applyReportVersion(true);
+  draftList.querySelector(`[data-draft-id="${id}"]`)?.focus({ preventScroll: true });
+  if (lengthChanged) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  toast(`Draft ${id} loaded`);
+}
+
+function removeSavedDraft(id) {
+  savedDrafts = readSavedDrafts();
+  const next = { ...savedDrafts, drafts: savedDrafts.drafts.filter(draft => draft.id !== id) };
+  if (persistSavedDrafts(next, 'Couldn’t remove this draft. Please try again.')) {
+    document.getElementById('typography-save-draft').focus({ preventScroll: true });
+    toast(`Draft ${id} removed`);
+  }
+}
+
+document.getElementById('typography-save-draft').addEventListener('click', saveCurrentDraft);
+window.addEventListener('storage', event => {
+  if (event.key !== draftStorageKey && event.key !== null) return;
+  savedDrafts = readSavedDrafts();
+  renderSavedDrafts();
+});
+
 function applyReportVersion(updateUrl = false) {
   const width = validOption(widthSelector.value, widthOptions, 968);
   widthSelector.value = String(width);
@@ -131,6 +281,7 @@ function applyReportVersion(updateUrl = false) {
     linkUrl.searchParams.set('length', link.dataset.reportView);
     link.href = linkUrl.href;
   }
+  renderSavedDrafts();
 }
 
 function restoreReportVersion() {

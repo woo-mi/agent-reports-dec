@@ -8,11 +8,11 @@
     <title>Agent Reports Dec</title>
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
     <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./app.css?v=554edc1b">
+    <link rel="stylesheet" href="./app.css?v=37354a0c">
     <link rel="stylesheet" href="./sidebar.css">
-    <link rel="stylesheet" href="./report.css?v=23d67d22">
+    <link rel="stylesheet" href="./report.css?v=33e6e005">
     <link rel="stylesheet" href="./charts.css?v=956c2bd2">
-    <script type="module" src="./app.js?v=291437d0"></script>
+    <script type="module" src="./app.js?v=362125bf"></script>
   </head>
   <body data-pet-version="v3" class="pet-sidebar-collapsed">
     <a class="skip-link" href="#report">Skip to report</a>
@@ -107,7 +107,12 @@
           <span id="report-glyphs-label">Number glyphs</span>
           <button id="report-glyphs" class="typography-switch" type="button" role="switch" aria-checked="true" aria-labelledby="report-glyphs-label"><span class="glyphs-state" aria-hidden="true">On</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
         </div>
-        <footer class="typography-panel-footer"><button id="typography-reset" type="button">Reset typography</button></footer>
+        <footer class="typography-panel-footer">
+          <button id="typography-reset" type="button">Reset typography</button>
+          <div id="typography-drafts" class="typography-drafts" role="group" aria-label="Saved report drafts" hidden></div>
+          <button id="typography-save-draft" class="typography-save-draft" type="button">Save this draft</button>
+        </footer>
+        <p id="typography-drafts-hint" class="typography-drafts-hint" hidden>Saved in this browser.</p>
       </section>
     </div>
     <div class="toast" id="toast" role="status" hidden></div>
