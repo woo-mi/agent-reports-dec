@@ -17,7 +17,7 @@
   border-bottom: 1px solid var(--report-primary);
   min-width: 0;
   width: 100%;
-  font-size: var(--report-body-size, 16px);
+  font-size: var(--report-body-size, 18px);
   font-weight: var(--report-body-weight, 400);
   /* Inter alternate 1/3/4/6/9 and slashed zero; numeric columns retain tabular spacing. */
   font-feature-settings: "cv01" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv09" 1, "zero" 1;
@@ -31,8 +31,8 @@
 .email-summary { color: var(--report-secondary); }
 .email-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .email-metric { display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; border: 1px solid var(--report-border); border-radius: 12px; min-width: 0; }
-.report-document .email-metric h3 { font-size: var(--report-kpi-title-size, 16px); font-weight: var(--report-kpi-title-weight, 600); line-height: 1.4; min-height: 40px; }
-.email-metric .executive-value { color: var(--report-primary); font-size: var(--report-kpi-size, 32px); font-weight: var(--report-kpi-weight, 400); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.report-document .email-metric h3 { font-size: var(--report-kpi-title-size, 14px); font-weight: var(--report-kpi-title-weight, 600); line-height: 1.4; min-height: 40px; }
+.email-metric .executive-value { color: var(--report-primary); font-size: var(--report-kpi-size, 32px); font-weight: var(--report-kpi-weight, 500); line-height: 1.15; font-variant-numeric: tabular-nums; }
 .email-metric-context { color: var(--report-secondary); font-size: 13px; font-weight: 400; line-height: 1.5; }
 .email-report-footer { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .report-source.email-full-report { display: inline-flex; align-items: center; gap: 8px; }
@@ -42,14 +42,14 @@
   .email-metric { padding: 16px; }
 }
 .report-document h1, .report-document h2, .report-document h3, .report-document h4, .report-document p, .report-document ul, .report-document ol, .report-document dl, .report-document dd { margin: 0; }
-.report-document h1 { font-family: var(--report-title-font, Inter, Arial, sans-serif); font-size: var(--report-title-size, 40px); line-height: 1.5; font-weight: var(--report-title-weight, 700); overflow-wrap: anywhere; }
-.report-document h2 { font-family: var(--report-heading-font, Inter, Arial, sans-serif); font-size: var(--report-heading-size, 28px); line-height: 1.4; font-weight: var(--report-heading-weight, 600); overflow-wrap: anywhere; }
+.report-document h1 { font-family: var(--report-title-font, 'Literata', Georgia, serif); font-size: var(--report-title-size, 44px); line-height: 1.5; font-weight: var(--report-title-weight, 700); overflow-wrap: anywhere; }
+.report-document h2 { font-family: var(--report-heading-font, 'Literata', Georgia, serif); font-size: var(--report-heading-size, 30px); line-height: 1.4; font-weight: var(--report-heading-weight, 500); overflow-wrap: anywhere; }
 #report[data-title-font="instrument-serif"] h1, #report[data-heading-font="instrument-serif"] h2,
 #report[data-title-font="source-serif-4"] h1, #report[data-heading-font="source-serif-4"] h2,
 #report[data-title-font="newsreader"] h1, #report[data-heading-font="newsreader"] h2,
 #report[data-title-font="literata"] h1, #report[data-heading-font="literata"] h2,
 #report[data-title-font="ibm-plex-serif"] h1, #report[data-heading-font="ibm-plex-serif"] h2 { font-feature-settings: normal; font-synthesis: none; font-optical-sizing: auto; }
-.report-document h3 { font-size: var(--report-body-size, 16px); line-height: 1.4; font-weight: 600; }
+.report-document h3 { font-size: var(--report-body-size, 18px); line-height: 1.4; font-weight: 600; }
 .report-document strong { font-weight: max(600, var(--report-body-weight, 400)); }
 .report-document [id] { scroll-margin-top: 96px; }
 .report-source { color: var(--report-link); text-decoration: none; font-size: var(--report-link-size, 16px); font-weight: var(--report-link-weight, 400); line-height: 1.65; width: fit-content; display: inline-block; }
@@ -66,19 +66,19 @@
 .report-section { --report-content-gap: 16px; display: flex; flex-direction: column; gap: var(--report-content-gap); min-width: 0; width: 100%; }
 .report-section-heading { display: flex; flex-direction: column; gap: 8px; min-width: 0; break-inside: avoid; break-after: avoid; }
 .report-section > .report-section-heading { margin-bottom: calc(36px - var(--report-content-gap)); }
-.report-section-label { color: #9999a3; font-size: var(--report-label-size, 14px); font-weight: var(--report-label-weight, 400); line-height: 20px; }
+.report-section-label { color: #9999a3; font-size: var(--report-label-size, 14px); font-weight: var(--report-label-weight, 600); line-height: 20px; }
 #report[data-labels="off"] .report-section-label { display: none; }
 .overview-section { --report-content-gap: 24px; }
 .report-takeaways { border: .5px solid #dbdfe9; border-radius: 10px; padding: 12px; list-style: none; display: flex; flex-direction: column; gap: 20px; color: var(--report-secondary); }
 .report-takeaways li { display: flex; gap: 10px; align-items: flex-start; }
 .report-takeaways p { min-width: 0; }
-.takeaway-symbol { flex: 0 0 20px; width: 20px; text-align: center; line-height: calc(var(--report-body-size, 16px) * 1.45); }
+.takeaway-symbol { flex: 0 0 20px; width: 20px; text-align: center; line-height: calc(var(--report-body-size, 18px) * 1.45); }
 .report-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .report-kpi { border: 1px solid var(--report-border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .kpi-heading { display: flex; flex-direction: column; gap: 4px; }
-.report-kpi h3 { font-size: var(--report-kpi-title-size, 16px); font-weight: var(--report-kpi-title-weight, 600); line-height: 1.25; color: #262626; }
+.report-kpi h3 { font-size: var(--report-kpi-title-size, 14px); font-weight: var(--report-kpi-title-weight, 600); line-height: 1.25; color: #262626; }
 .kpi-heading p { color: var(--report-secondary); font-size: 13px; font-weight: 400; line-height: 16px; }
-.report-kpi .kpi-value { font-size: var(--report-kpi-size, 32px); line-height: 1.15; font-weight: var(--report-kpi-weight, 400); font-variant-numeric: tabular-nums; margin-top: auto; color: #262626; }
+.report-kpi .kpi-value { font-size: var(--report-kpi-size, 32px); line-height: 1.15; font-weight: var(--report-kpi-weight, 500); font-variant-numeric: tabular-nums; margin-top: auto; color: #262626; }
 #report-long > .report-section + .report-section { margin-top: calc(40px - var(--report-section-gap)); padding-top: 48px; border-top: 1px solid #dedede; }
 .executive-section > .report-section-heading h2 { letter-spacing: -.3px; line-height: 1.36; color: #24242a; }
 .report-insight { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 40px; align-items: center; padding: 16px 0; }
@@ -89,7 +89,7 @@
 .insight-copy h3 { color: #2f2f2f; }
 .insight-copy > p, .insight-metric > p:not(.executive-value) { color: var(--report-secondary); }
 .insight-metric > p:not(.executive-value) { line-height: 1.5; }
-.insight-metric .executive-value { color: #2f2f2f; font-size: var(--report-metric-size, 34px); line-height: 1.15; font-variant-numeric: tabular-nums; font-weight: var(--report-metric-weight, 400); }
+.insight-metric .executive-value { color: #2f2f2f; font-size: var(--report-metric-size, 32px); line-height: 1.15; font-variant-numeric: tabular-nums; font-weight: var(--report-metric-weight, 500); }
 @media (min-width: 481px) {
   #report[data-metric-size="48"] .report-insight { grid-template-columns: minmax(0, 1fr) 192px; }
 }
@@ -105,7 +105,7 @@
 .report-finding p { color: var(--report-secondary); }
 .admin-comparison { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; min-width: 0; }
 .admin-comparison header { display: flex; flex-direction: column; gap: 6px; }
-.admin-comparison header p { color: var(--report-secondary); font-size: var(--report-body-size, 16px); line-height: 1.4; }
+.admin-comparison header p { color: var(--report-secondary); font-size: var(--report-body-size, 18px); line-height: 1.4; }
 .admin-comparison header .report-source { margin-left: 8px; }
 .report-table-scroll { overflow-x: auto; width: 100%; min-width: 0; overscroll-behavior-inline: contain; }
 .admin-table-wrap { border: 1px solid var(--report-border); border-radius: 10px; }
@@ -164,9 +164,15 @@
 .activity-reading-panel h4 { font-weight: 600; font-size: 14px; line-height: 1.4; }
 .activity-reading-panel p { font-size: 14px; font-weight: 400; line-height: 1.5; }
 .methodology-section { --report-content-gap: 24px; }
-.report-methodology > div { display: grid; grid-template-columns: 323px minmax(0, 1fr); gap: 28px; padding: 20px 0; font-size: var(--report-body-size, 16px); line-height: 1.5; }
+.report-methodology > div { display: grid; grid-template-columns: 323px minmax(0, 1fr); gap: 28px; padding: 20px 0; font-size: var(--report-body-size, 18px); line-height: 1.5; }
 .report-methodology > div:first-child { padding-top: 0; }
 .report-methodology > div + div { border-top: 1px solid var(--report-divider); }
+#report[data-main-dividers="off"] .report-header,
+#report[data-main-dividers="off"] .report-document { border-bottom-color: transparent; }
+#report[data-main-dividers="off"] #report-long > .report-section + .report-section { border-top-color: transparent; }
+#report[data-sub-dividers="off"] .report-insight + .report-insight,
+#report[data-sub-dividers="off"] .report-actions li + li,
+#report[data-sub-dividers="off"] .report-methodology > div + div { border-top-color: transparent; }
 .report-methodology dt { color: #333; }
 .report-methodology dd { color: var(--report-secondary); }
 .insight-copy h3,
@@ -176,8 +182,8 @@
 .report-actions h3,
 .report-methodology dt,
 .report-actions .action-number {
-  font-size: var(--report-insight-title-size, 16px);
-  font-weight: var(--report-insight-title-weight, 600);
+  font-size: var(--report-insight-title-size, 18px);
+  font-weight: var(--report-insight-title-weight, 500);
 }
 /* Add to the local flex gap so titles have 12px before their body copy. */
 .insight-copy > h3 + p,
