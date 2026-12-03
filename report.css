@@ -103,6 +103,7 @@
 .finding-bullet { color: #a8a8b5; width: 16px; flex: 0 0 16px; text-align: center; font-weight: 600; }
 .report-finding > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .report-finding p { color: var(--report-secondary); }
+.account-section > .report-finding + .report-finding { margin-top: 8px; }
 .admin-comparison { display: flex; flex-direction: column; gap: 16px; padding-top: 16px; min-width: 0; }
 .admin-comparison header { display: flex; flex-direction: column; gap: 6px; }
 .admin-comparison header p { color: var(--report-secondary); font-size: var(--report-body-size, 18px); line-height: 1.4; }
