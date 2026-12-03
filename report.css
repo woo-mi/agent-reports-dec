@@ -5,7 +5,7 @@
 @font-face { font-family: 'IBM Plex Serif'; src: url('./assets/IBMPlexSerif-Variable.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
 .report-document {
   --report-primary: #202124;
-  --report-secondary: #6b6b6b;
+  --report-secondary: #5a5a5a;
   --report-link: #0069e0;
   --report-border: #e4e7ee;
   --report-divider: #eef0f5;
@@ -66,7 +66,7 @@
 .report-section-label { color: #9999a3; font-size: var(--report-label-size, 14px); font-weight: var(--report-label-weight, 400); line-height: 20px; }
 #report[data-labels="off"] .report-section-label { display: none; }
 .overview-section { gap: 24px; }
-.report-takeaways { border: .5px solid #dbdfe9; border-radius: 10px; padding: 12px; list-style: none; display: flex; flex-direction: column; gap: 20px; color: #0d0d0d; }
+.report-takeaways { border: .5px solid #dbdfe9; border-radius: 10px; padding: 12px; list-style: none; display: flex; flex-direction: column; gap: 20px; color: var(--report-secondary); }
 .report-takeaways li { display: flex; gap: 10px; align-items: flex-start; }
 .report-takeaways p { min-width: 0; }
 .takeaway-symbol { flex: 0 0 20px; width: 20px; text-align: center; line-height: calc(var(--report-body-size, 16px) * 1.45); }
