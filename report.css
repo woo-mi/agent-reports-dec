@@ -177,6 +177,14 @@
   font-size: var(--report-insight-title-size, 16px);
   font-weight: var(--report-insight-title-weight, 600);
 }
+/* Add to the local flex gap so titles have 12px before their body copy. */
+.insight-copy > h3 + p,
+.insight-copy > h3 + p[hidden] + .report-source,
+.chart-introduction > h3 + .report-finding,
+.inactive-copy > h3:not([hidden]) + p,
+.report-actions li > div > h3 + p[hidden] + .report-source,
+.report-actions li > div > h3 + p { margin-top: 8px; }
+.admin-comparison header > h3 + p { margin-top: 6px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 1000px) {
   .report-methodology > div { grid-template-columns: minmax(180px, 1fr) minmax(0, 2fr); }
