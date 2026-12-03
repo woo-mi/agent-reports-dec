@@ -89,7 +89,7 @@ const shortMethodology = [
   'Rates from 1–2 users are fragile; zero activity alone does not prove churn.',
 ];
 const reportCopy = (long, mid, short = mid) => `<span data-report-copy="long">${long}</span><span data-report-copy="mid" hidden>${mid}</span><span data-report-copy="short" hidden>${short}</span>`;
-const sectionHeading = (id, text) => `<header class="report-section-heading"><p class="report-section-label" aria-hidden="true">${text}</p><h2 id="${id}">${text}</h2></header>`;
+const sectionHeading = (id, label, heading = label) => `<header class="report-section-heading"><p class="report-section-label"${heading === label ? ' aria-hidden="true"' : ''}>${label}</p><h2 id="${id}">${heading}</h2></header>`;
 const finding = text => `<div class="report-finding"><span class="finding-bullet" aria-hidden="true">•</span><div><p>${text}</p>${activityLink}</div></div>`;
 
 function emailReportMarkup() {
@@ -105,12 +105,12 @@ function emailReportMarkup() {
   ];
   return `<div class="report-sections email-report-sections" id="report-email" data-report-length="email" hidden>
     <section class="report-section email-overview" aria-labelledby="email-overview-heading">
-      ${sectionHeading('email-overview-heading', 'At a glance')}
+      ${sectionHeading('email-overview-heading', 'At a glance', 'Explorers reach more customers, but Admins return more consistently.')}
       <p class="email-summary">Explorers reach more customers — <strong>24 of 38</strong>, versus <strong>21</strong> for Admins — but Admins return more consistently. Explorer engagement is the larger opportunity: its monthly user base is nearly ten times larger.</p>
       <div class="email-metrics" aria-label="Key report metrics">${metrics.map(([label, value, context]) => `<div class="email-metric"><h3>${label}</h3><p class="executive-value">${value}</p><p class="email-metric-context">${context}</p></div>`).join('')}</div>
     </section>
     <section class="report-section email-actions" aria-labelledby="email-actions-heading">
-      ${sectionHeading('email-actions-heading', 'Priority actions')}
+      ${sectionHeading('email-actions-heading', 'Priority actions', 'Start with Yahoo and Zoro, then build more consistent usage.')}
       <ol class="report-actions">${priorities.map(([title, body], index) => `<li><span class="action-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h3>${title}</h3><p>${body}</p></div></li>`).join('')}</ol>
     </section>
     <footer class="email-report-footer">
@@ -134,7 +134,7 @@ export function reportMarkup() {
     ${emailReportMarkup()}
     <div class="report-sections" id="report-long" data-report-length="full">
       <section class="report-section overview-section" id="at-a-glance" aria-labelledby="glance-heading">
-        ${sectionHeading('glance-heading', 'At a glance')}
+        ${sectionHeading('glance-heading', 'At a glance', 'Explorers reach more customers, but Admins return more consistently.')}
         <ul class="report-takeaways">
           <li><span class="takeaway-symbol" aria-hidden="true">↑</span><p>${reportCopy('Explorer adoption is broader — <strong>24</strong> of <strong>38</strong> customers have monthly activity, versus <strong>21</strong> for Admins.', 'Explorers reach <strong>24 of 38</strong> customers; Admins reach <strong>21</strong>.', 'Explorers reach more customers: <strong>24 of 38</strong> versus <strong>21</strong> for Admins.')}</p></li>
           <li><span class="takeaway-symbol" aria-hidden="true">↓</span><p>${reportCopy('Re-engage Yahoo and Zoro first — Explorer recurrence is <strong>25.52%</strong> and <strong>25.00%</strong>; Yahoo has the larger recovery pool.', 'Prioritize Yahoo (<strong>25.52%</strong>) and Zoro (<strong>25.00%</strong>); Yahoo has the larger recovery pool.', 'Reactivate Yahoo and Zoro: Explorer recurrence is about <strong>25%</strong>.')}</p></li>
@@ -146,11 +146,11 @@ export function reportMarkup() {
         </div>
       </section>
       <section class="report-section executive-section" id="executive-summary" aria-labelledby="executive-heading">
-        ${sectionHeading('executive-heading', 'Executive summary')}
+        ${sectionHeading('executive-heading', 'Executive summary', 'Yahoo and Zoro need re-engagement, while 14 customers need investigation.')}
         <div class="report-insights">${insights.map(([title, body, metric, label, link, href], index) => `<div class="report-insight"><div class="insight-copy"><h3>${reportCopy(title, title, shortInsightTitles[index])}</h3><p data-report-modes="long mid">${reportCopy(body, midInsights[index])}</p>${sourceLink(link, href)}</div><div class="insight-metric"><p class="executive-value">${metric}</p><p>${label}</p></div></div>`).join('')}</div>
       </section>
       <section class="report-section coverage-section" id="coverage-retention" aria-labelledby="coverage-heading">
-        ${sectionHeading('coverage-heading', 'Coverage and retention')}
+        ${sectionHeading('coverage-heading', 'Coverage and retention', 'Most accounts with monthly Admin activity exceed 70% recurrence.')}
         <div class="coverage-subsections">
           <section class="report-chart-section" aria-labelledby="customer-coverage-heading"><div class="chart-introduction"><h3 id="customer-coverage-heading">Customer coverage</h3>${finding(reportCopy('Explorers reach more customers. Over 30 days, 17 of 38 customers had no Admin activity and 14 had no Explorer activity. Among customers with 30-day activity in each role, 2 had no Admin activity in the last 7 days and 1 had no Explorer activity.', 'Of 38 customers, 17 had no monthly Admin activity and 14 had no Explorer activity. Among monthly-active customers, 2 had no weekly Admin activity and 1 had no Explorer activity.', 'Explorers reach more customers in both the 30-day and 7-day windows.'))}</div>${coverageChart()}</section>
           <section class="report-chart-section" aria-labelledby="recurrence-heading"><div class="chart-introduction"><h3 id="recurrence-heading">Recurrence by customer</h3>${finding(reportCopy('Admin recurrence exceeds 70% at 12 of 21 customers with 30-day activity, compared with 7 of 24 for Explorers. Explorer recurrence is more concentrated in the typical and strong bands.', 'Recurrence exceeds 70% at 12 of 21 monthly-active Admin customers, versus 7 of 24 for Explorers. Explorers cluster in the typical and strong bands.', 'Admins exceed 70% recurrence at 12 of 21 customers; Explorers at 7 of 24.'))}</div>${recurrenceChart()}</section>
@@ -175,11 +175,11 @@ export function reportMarkup() {
         <div class="inactive-copy"><h3 data-report-modes="long mid">Avtal, Cashflo, Collectors, Coreconsults, Homestoryrewards, Mill-all, Msfiber, Multimoney, Nice, Nilesecure, Nutanix, Searchlightcap, Valiantenergy, and Yearup</h3><p>${reportCopy('recorded zero 30-day Admin and Explorer activity. This pattern warrants investigation, but the activity data alone cannot distinguish onboarding or access issues, role instrumentation gaps, and genuine churn risk.', 'had no 30-day activity in either role. Check onboarding, access, and tracking before interpreting this as churn.', 'Investigate 14 customers with no 30-day activity in either role; zero activity alone does not prove churn.')}</p>${sourceLink('Zero-activity rows', '#zero-activity-rows')}</div>
       </section>
       <section class="report-section actions-section" id="recommended-actions" aria-labelledby="actions-heading">
-        ${sectionHeading('actions-heading', 'Recommended actions')}
+        ${sectionHeading('actions-heading', 'Recommended actions', 'Prioritize re-engagement, deepen usage, and learn from active customers.')}
         <ol class="report-actions">${actions.map(([title, body, link], index) => `<li><span class="action-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h3>${reportCopy(title, title, shortActionTitles[index])}</h3><p data-report-modes="long mid">${reportCopy(body, midActions[index])}</p>${link ? activityLink : ''}</div></li>`).join('')}</ol>
       </section>
       <section class="report-section activity-section" id="complete-customer-activity" aria-labelledby="activity-heading">
-        ${sectionHeading('activity-heading', 'Complete customer-level activity')}
+        ${sectionHeading('activity-heading', 'Complete customer-level activity', 'Customer-level counts put recurrence rates in context.')}
         <div class="activity-card"><header class="activity-card-header"><h3 id="activity-table-title">Customer activity and recurrence by role</h3><p>Active users by customer and role · 7-day and 30-day windows</p></header>
           <div class="activity-table-inset"><div class="report-table-scroll" tabindex="0" aria-label="Customer activity table, scroll horizontally on small screens"><table class="activity-table" aria-labelledby="activity-table-title"><thead><tr><th scope="col">Customer</th><th scope="col">Role</th><th scope="col" class="numeric">7-day active users</th><th scope="col" class="numeric">30-day active users</th><th scope="col" class="numeric">Recurrence</th></tr></thead><tbody id="activity-table-body">${activityRowsMarkup()}</tbody></table></div>
           <div class="activity-pagination"><div class="pagination-range"><button type="button" id="activity-prev" aria-label="Previous table page" disabled>${chevron('left')}</button><span id="activity-range" aria-live="polite">Showing 1–10 of 78</span><button type="button" id="activity-next" aria-label="Next table page" disabled title="Only the first 10 rows are available in this design">${chevron('right')}</button></div><label class="page-size-label" for="activity-page-size">Rows per page <select id="activity-page-size"><option value="10">10</option></select></label></div></div>
@@ -187,7 +187,7 @@ export function reportMarkup() {
         </div>
       </section>
       <section class="report-section methodology-section" id="methodology" aria-labelledby="methodology-heading">
-        ${sectionHeading('methodology-heading', 'Methodology &amp; caveats')}
+        ${sectionHeading('methodology-heading', 'Methodology &amp; caveats', 'Small user bases and zero activity need careful interpretation.')}
         <dl class="report-methodology">${methodology.map(([question, answer], index) => `<div><dt>${question}</dt><dd>${reportCopy(answer, midMethodology[index], shortMethodology[index])}</dd></div>`).join('')}</dl>
         ${sourceLink('Source and results')}
       </section>
