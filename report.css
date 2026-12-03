@@ -25,7 +25,7 @@
 .report-document *, .report-document *::before, .report-document *::after { box-sizing: border-box; }
 .report-document [hidden] { display: none !important; }
 .report-sections.email-report-sections { gap: 36px; }
-.report-section.email-overview { gap: 20px; }
+.report-section.email-overview { --report-content-gap: 20px; }
 .email-summary { color: var(--report-secondary); }
 .email-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .email-metric { display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; border: 1px solid var(--report-border); border-radius: 12px; min-width: 0; }
@@ -61,11 +61,12 @@
 .metadata-item svg { width: 14px; height: 14px; flex-shrink: 0; }
 .metadata-item span { overflow-wrap: anywhere; }
 .report-sections { --report-section-gap: 72px; display: flex; flex-direction: column; gap: var(--report-section-gap); width: 100%; }
-.report-section { display: flex; flex-direction: column; gap: 16px; min-width: 0; width: 100%; }
+.report-section { --report-content-gap: 16px; display: flex; flex-direction: column; gap: var(--report-content-gap); min-width: 0; width: 100%; }
 .report-section-heading { display: flex; flex-direction: column; gap: 8px; min-width: 0; break-inside: avoid; break-after: avoid; }
+.report-section > .report-section-heading { margin-bottom: calc(36px - var(--report-content-gap)); }
 .report-section-label { color: #9999a3; font-size: var(--report-label-size, 14px); font-weight: var(--report-label-weight, 400); line-height: 20px; }
 #report[data-labels="off"] .report-section-label { display: none; }
-.overview-section { gap: 24px; }
+.overview-section { --report-content-gap: 24px; }
 .report-takeaways { border: .5px solid #dbdfe9; border-radius: 10px; padding: 12px; list-style: none; display: flex; flex-direction: column; gap: 20px; color: var(--report-secondary); }
 .report-takeaways li { display: flex; gap: 10px; align-items: flex-start; }
 .report-takeaways p { min-width: 0; }
@@ -79,6 +80,8 @@
 #report-long > .report-section + .report-section { margin-top: calc(40px - var(--report-section-gap)); padding-top: 40px; border-top: 1px solid #dedede; }
 .executive-section > .report-section-heading h2 { letter-spacing: -.3px; line-height: 1.36; color: #24242a; }
 .report-insight { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 40px; align-items: center; padding: 16px 0; }
+.report-insight:first-child { padding-top: 0; }
+.report-insight:first-child .insight-copy { align-self: start; }
 .report-insight + .report-insight { border-top: 1px solid var(--report-divider); }
 .insight-copy { display: flex; flex-direction: column; gap: 4px; }
 .insight-copy h3 { color: #2f2f2f; }
@@ -88,7 +91,7 @@
 @media (min-width: 481px) {
   #report[data-metric-size="48"] .report-insight { grid-template-columns: minmax(0, 1fr) 192px; }
 }
-.coverage-section { gap: 32px; }
+.coverage-section { --report-content-gap: 32px; }
 .coverage-section > .report-section-heading h2 { line-height: 1.36; }
 .coverage-subsections { display: flex; flex-direction: column; gap: 40px; }
 .report-chart-section { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
@@ -116,7 +119,7 @@
 .admin-table .recurrence-cell { padding-right: 64px; }
 .admin-table tbody td.numeric { font-weight: 500; }
 .admin-table tbody td:last-child { color: #515866; }
-.inactive-section { gap: 12px; }
+.inactive-section { --report-content-gap: 12px; }
 .inactive-copy { display: flex; flex-direction: column; gap: 4px; }
 .inactive-copy > p { color: var(--report-secondary); }
 .report-actions { list-style: none; padding: 0; }
@@ -158,9 +161,9 @@
 .activity-reading-panel { padding: 12px 14px; border-radius: 10px; background: #f8fafb; color: #626b75; display: flex; flex-direction: column; gap: 4px; }
 .activity-reading-panel h4 { font-weight: 600; font-size: 14px; line-height: 1.4; }
 .activity-reading-panel p { font-size: 14px; font-weight: 400; line-height: 1.5; }
-.methodology-section { gap: 24px; }
+.methodology-section { --report-content-gap: 24px; }
 .report-methodology > div { display: grid; grid-template-columns: 323px minmax(0, 1fr); gap: 28px; padding: 20px 0; font-size: var(--report-body-size, 16px); line-height: 1.5; }
-.report-methodology > div:first-child { padding-top: 16px; }
+.report-methodology > div:first-child { padding-top: 0; }
 .report-methodology > div + div { border-top: 1px solid var(--report-divider); }
 .report-methodology dt { color: #333; }
 .report-methodology dd { color: var(--report-secondary); }
