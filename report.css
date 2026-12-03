@@ -84,6 +84,9 @@
 .insight-copy > p, .insight-metric > p:not(.executive-value) { color: var(--report-secondary); }
 .insight-metric > p:not(.executive-value) { line-height: 1.5; }
 .insight-metric .executive-value { color: #2f2f2f; font-size: var(--report-metric-size, 34px); line-height: 1.15; font-variant-numeric: tabular-nums; font-weight: var(--report-metric-weight, 400); }
+@media (min-width: 481px) {
+  #report[data-metric-size="48"] .report-insight { grid-template-columns: minmax(0, 1fr) 192px; }
+}
 .coverage-section { gap: 32px; }
 .coverage-section > .report-section-heading h2 { line-height: 1.36; }
 .coverage-subsections { display: flex; flex-direction: column; gap: 40px; }

@@ -52,7 +52,7 @@ const weightOptions = [700, 600, 500, 400];
 const typographyControls = [
   { id: 'report-title-size', param: 'title', variable: '--report-title-size', options: [32, 36, 40, 44, 48], defaultValue: 40, unit: 'px' },
   { id: 'report-title-weight', param: 'titleWeight', variable: '--report-title-weight', options: weightOptions, defaultValue: 700 },
-  { id: 'report-metric-size', param: 'metric', variable: '--report-metric-size', options: [28, 30, 32, 34, 36, 40], defaultValue: 34, unit: 'px' },
+  { id: 'report-metric-size', param: 'metric', variable: '--report-metric-size', options: [28, 30, 32, 34, 36, 40, 48], defaultValue: 34, unit: 'px' },
   { id: 'report-metric-weight', param: 'metricWeight', variable: '--report-metric-weight', options: weightOptions, defaultValue: 400 },
   { id: 'report-kpi-size', param: 'kpi', variable: '--report-kpi-size', options: [32, 48], defaultValue: 32, unit: 'px' },
   { id: 'report-kpi-weight', param: 'kpiWeight', variable: '--report-kpi-weight', options: weightOptions, defaultValue: 400 },
@@ -105,6 +105,7 @@ function applyReportVersion(updateUrl = false) {
     report.style.setProperty(control.variable, `${value}${control.unit || ''}`);
   }
   report.dataset.kpiSize = document.getElementById('report-kpi-size').value;
+  report.dataset.metricSize = document.getElementById('report-metric-size').value;
   const glyphs = glyphToggle.getAttribute('aria-checked') === 'false' ? 'off' : 'on';
   report.dataset.glyphs = glyphs;
   glyphToggle.querySelector('.glyphs-state').textContent = glyphs === 'on' ? 'On' : 'Off';
