@@ -62,7 +62,7 @@ const typographyControls = [
   { id: 'report-heading-weight', param: 'headingWeight', variable: '--report-heading-weight', options: weightOptions, defaultValue: 600 },
   { id: 'report-label-size', param: 'label', variable: '--report-label-size', options: [12.4, 13.2, 14, 16], defaultValue: 14, unit: 'px' },
   { id: 'report-label-weight', param: 'labelWeight', variable: '--report-label-weight', options: weightOptions, defaultValue: 400 },
-  { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [16, 18, 20, 22, 24], defaultValue: 16, unit: 'px' },
+  { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [14, 16, 18, 20, 22, 24], defaultValue: 16, unit: 'px' },
   { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
 ].map(control => ({ ...control, element: document.getElementById(control.id) }));
 const fontFamilies = {
