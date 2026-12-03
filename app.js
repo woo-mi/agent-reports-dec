@@ -67,6 +67,9 @@ const fontFamilies = {
   inter: 'Inter, Arial, sans-serif',
   'instrument-serif': '"Instrument Serif", Georgia, serif',
   'source-serif-4': '"Source Serif 4", Georgia, serif',
+  newsreader: '"Newsreader", Georgia, serif',
+  literata: '"Literata", Georgia, serif',
+  'ibm-plex-serif': '"IBM Plex Serif", Georgia, serif',
 };
 const fontControls = [
   { id: 'report-title-font', param: 'titleFont', variable: '--report-title-font', weightId: 'report-title-weight' },
