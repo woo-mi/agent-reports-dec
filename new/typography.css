@@ -53,8 +53,12 @@
 #report .report-meta-line,
 #report .action-number { font-feature-settings: normal; }
 
-/* The wrapper leaves the existing heading-to-content gap unchanged. */
+/* Keep 32px after section headings without changing the other content gaps.
+   The daily heading and comparison line keep their separate spacing. */
 #report .report-section-heading { display: flex; flex-direction: column; gap: 8px; min-width: 0; break-inside: avoid; break-after: avoid; }
+#report .report-section:not(.since-yesterday) > .report-section-heading { margin-bottom: calc(32px - var(--report-content-gap)); }
+#report .report-insights > .report-insight:first-child,
+#report .report-methodology > div:first-child { padding-top: 0; }
 #report .report-document .report-section-label { color: #9999a3; font-size: var(--report-label-size, 14px); font-weight: var(--report-label-weight, 600); line-height: 20px; }
 #report:not([data-labels="on"]) .report-section-label { display: none; }
 #report .executive-section > .report-section-heading h2 { letter-spacing: -.3px; line-height: 1.36; color: #24242a; }
