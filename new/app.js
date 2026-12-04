@@ -204,6 +204,8 @@ const report = document.querySelector('#report');
 const widthSelector = document.querySelector('#report-width');
 const widthOptions = [968, 880, 720, 640];
 const lengthButtons = [...document.querySelectorAll('.report-length-control [data-report-view]')];
+const lengthToggle = document.querySelector('#report-length-toggle');
+const lengthMenu = document.querySelector('#report-length-menu');
 const lengthSections = [...report.querySelectorAll('[data-report-length]')];
 const lengthOptions = ['email', 'short', 'mid', 'long'];
 const reportVariants = [...report.querySelectorAll('[data-report-copy], [data-report-modes]')];
@@ -218,7 +220,8 @@ function renderReportLength(value) {
     const modeMatches = !variant.dataset.reportModes || variant.dataset.reportModes.trim().split(/\s+/).includes(reportLength);
     variant.hidden = !copyMatches || !modeMatches;
   }
-  for (const button of lengthButtons) button.setAttribute('aria-pressed', String(button.dataset.reportView === reportLength));
+  for (const button of lengthButtons) button.setAttribute('aria-checked', String(button.dataset.reportView === reportLength));
+  lengthToggle.title = `Report summary length: ${reportLength[0].toUpperCase() + reportLength.slice(1)}`;
   report.dataset.length = reportLength;
 }
 
@@ -244,6 +247,7 @@ const typographyControls = [
   { id: 'report-subheading-size', param: 'subheading', variable: '--report-subheading-size', options: [16, 18, 20, 24], defaultValue: 20, unit: 'px' },
   { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [14, 15, 16, 18, 20], defaultValue: 16, unit: 'px' },
   { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
+  { id: 'report-section-gap', param: 'sectionGap', variable: '--report-section-gap', options: [24, 32, 40, 48, 56, 64, 72], defaultValue: 72, unit: 'px' },
   { id: 'report-cards-gap', param: 'cardsGap', variable: '--report-cards-gap', options: [24, 32, 40, 48, 56, 64, 72], defaultValue: 48, unit: 'px' },
   { id: 'report-link-size', param: 'link', variable: '--report-link-size', options: [12, 13, 14, 15, 16], defaultValue: 14, unit: 'px' },
   { id: 'report-link-gap', param: 'linkGap', variable: '--report-link-gap', options: [4, 6, 8, 12], defaultValue: 8, unit: 'px' },
@@ -347,6 +351,7 @@ document.addEventListener('click', event => {
   event.preventDefault();
   const restoreFocus = report.contains(control);
   switchReportLength(control.dataset.reportView);
+  closeLengthMenu(!restoreFocus);
   if (restoreFocus) report.focus({ preventScroll: true });
 });
 window.addEventListener('hashchange', () => {
@@ -359,6 +364,56 @@ window.addEventListener('hashchange', () => {
   }
 });
 
+function closeLengthMenu(restoreFocus = false) {
+  lengthMenu.hidden = true;
+  lengthToggle.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) lengthToggle.focus({ preventScroll: true });
+}
+
+function openLengthMenu() {
+  closeActions();
+  closeTypography();
+  closeContent();
+  lengthMenu.hidden = false;
+  lengthToggle.setAttribute('aria-expanded', 'true');
+  lengthButtons.find(button => button.dataset.reportView === reportLength)?.focus({ preventScroll: true });
+}
+
+lengthToggle.addEventListener('click', () => {
+  if (lengthMenu.hidden) openLengthMenu();
+  else closeLengthMenu();
+});
+lengthToggle.addEventListener('keydown', event => {
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    openLengthMenu();
+  }
+});
+lengthMenu.addEventListener('keydown', event => {
+  const current = lengthButtons.indexOf(document.activeElement);
+  let next;
+  if (event.key === 'ArrowDown') next = (current + 1) % lengthButtons.length;
+  if (event.key === 'ArrowUp') next = (current - 1 + lengthButtons.length) % lengthButtons.length;
+  if (event.key === 'Home') next = 0;
+  if (event.key === 'End') next = lengthButtons.length - 1;
+  if (next !== undefined) {
+    event.preventDefault();
+    lengthButtons[next].focus();
+  }
+});
+document.addEventListener('pointerdown', event => {
+  if (!lengthMenu.hidden && !event.target.closest('.report-length-control')) closeLengthMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !lengthMenu.hidden) {
+    event.preventDefault();
+    closeLengthMenu(true);
+  }
+});
+document.querySelector('.report-length-control').addEventListener('focusout', event => {
+  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeLengthMenu();
+});
+
 const typographyToggle = document.querySelector('#typography-toggle');
 const typographyPanel = document.querySelector('#typography-panel');
 
@@ -369,6 +424,7 @@ function closeTypography(restoreFocus = false) {
 }
 
 function openTypography(focusFirst = false) {
+  closeLengthMenu();
   closeActions();
   closeContent();
   typographyPanel.hidden = false;
@@ -420,6 +476,7 @@ function closeContent(restoreFocus = false) {
   if (restoreFocus) contentToggle.focus({ preventScroll: true });
 }
 function openContent(focusFirst = false) {
+  closeLengthMenu();
   closeActions();
   closeTypography();
   contentPanel.hidden = false;

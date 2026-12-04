@@ -3,12 +3,12 @@
 </head><body>
 
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
-    <link rel="stylesheet" href="./app.css?v=54ce8822">
+    <link rel="stylesheet" href="./app.css?v=964e3e10">
     <link rel="stylesheet" href="./sidebar.css">
     <link rel="stylesheet" href="./report.css?v=link2">
     <link rel="stylesheet" href="./charts.css?v=link2">
-    <link rel="stylesheet" href="./links.css?v=23">
-    <script type="module" src="./app.js?v=4ea91b2c"></script>
+    <link rel="stylesheet" href="./links.css?v=fdbc9471">
+    <script type="module" src="./app.js?v=ee40e932"></script>
     <style>body { background: #fff; color: #202124; } .report-actions-menu #print-report { display: none; }</style>
     <script>document.body.dataset.petVersion = 'v3'; document.body.classList.add('pet-sidebar-collapsed');</script>
 <a class="skip-link" href="#report">Skip to report</a>
@@ -31,11 +31,14 @@
       </main>
     </div>
     <div class="report-version-controls" role="group" aria-label="Report version">
-      <div class="report-length-control" role="group" aria-label="Report length">
-        <button type="button" data-report-view="email" aria-pressed="false" aria-controls="report-email">Email</button>
-        <button type="button" data-report-view="short" aria-pressed="false" aria-controls="report-long">Short</button>
-        <button type="button" data-report-view="mid" aria-pressed="false" aria-controls="report-long">Mid</button>
-        <button type="button" data-report-view="long" aria-pressed="true" aria-controls="report-long">Long</button>
+      <div class="report-length-control">
+        <button class="report-version-control typography-toggle" id="report-length-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="report-length-menu" title="Report summary length">Sum</button>
+        <div class="report-length-menu" id="report-length-menu" role="menu" aria-label="Report length" hidden>
+          <button type="button" role="menuitemradio" tabindex="-1" data-report-view="email" aria-checked="false" aria-controls="report-email">Email</button>
+          <button type="button" role="menuitemradio" tabindex="-1" data-report-view="short" aria-checked="false" aria-controls="report-long">Short</button>
+          <button type="button" role="menuitemradio" tabindex="-1" data-report-view="mid" aria-checked="false" aria-controls="report-long">Mid</button>
+          <button type="button" role="menuitemradio" tabindex="-1" data-report-view="long" aria-checked="true" aria-controls="report-long">Long</button>
+        </div>
       </div>
       <label class="report-version-control" title="Content width">
         <span aria-hidden="true">W:</span>
@@ -127,6 +130,10 @@
           <select class="typography-field" id="report-body-weight" aria-label="Body text weight"><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
         </div>
         <div class="typography-group-label">Spacing</div>
+        <div class="typography-row">
+          <span>Between sections</span>
+          <select class="typography-field typography-span" id="report-section-gap" aria-label="Space between report sections, in pixels"><option value="24">24</option><option value="32">32</option><option value="40">40</option><option value="48">48</option><option value="56">56</option><option value="64">64</option><option value="72" selected>72</option></select>
+        </div>
         <div class="typography-row">
           <span>Above summary cards</span>
           <select class="typography-field typography-span" id="report-cards-gap" aria-label="Space above the summary cards, in pixels"><option value="24">24</option><option value="32">32</option><option value="40">40</option><option value="48" selected>48</option><option value="56">56</option><option value="64">64</option><option value="72">72</option></select>

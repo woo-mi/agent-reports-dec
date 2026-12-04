@@ -59,6 +59,10 @@
 #report .report-takeaways li + li { border-top: 1px solid var(--report-divider); }
 #report .takeaway-symbol { flex: 0 0 32px; width: 32px; text-align: left; color: var(--report-primary); font-weight: var(--report-strong-weight, 600); }
 
+/* Apply the selected spacing before each following top-level section heading,
+   across report lengths and widths, without changing spacing inside sections. */
+#report .report-sections { gap: var(--report-section-gap, 72px); }
+
 /* Space between the last At a glance item and the summary cards. The section
    already spaces its parts 24px apart, so the margin adds only the difference. */
 #report .overview-section > .report-kpis { margin-top: calc(var(--report-cards-gap, 48px) - 24px); }
