@@ -1,4 +1,4 @@
-import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=b0c8faa0';
+import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=d617922a';
 import { sidebarMarkup, initSidebar } from './sidebar.js?v=c53ab233';
 import { prepareTypographyDecorations, updateTypographyDecorations } from './typography-decorations.js?v=a88db0fc';
 import { initSavedDrafts } from './saved-drafts.js?v=ffe7c342';
@@ -177,7 +177,7 @@ if (reportLong) {
   const daily = document.createElement('section');
   daily.className = 'report-section overview-section since-yesterday';
   daily.setAttribute('aria-labelledby', 'since-yesterday-heading');
-  daily.innerHTML = `<div class="since-yesterday-heading"><h2 id="since-yesterday-heading" data-original-title="Since yesterday">Avtal returns and Zoro picks up, while Yahoo and Conoco decline.</h2><p>Compared with Friday, Oct 9</p></div>
+  daily.innerHTML = `<div class="since-yesterday-heading"><h2 id="since-yesterday-heading" data-original-title="Since yesterday">Avtal returns; Zoro improves; Yahoo and Conoco decline.</h2><p>Compared with Friday, Oct 9</p></div>
     <ul class="report-takeaways">${sinceYesterday.map(([symbol, lead, detail]) => `<li><span class="takeaway-symbol" aria-hidden="true">${symbol}</span><div class="since-yesterday-item"><p class="since-yesterday-lead">${lead}</p><p class="since-yesterday-detail">${detail}</p></div></li>`).join('')}</ul>
     <p class="since-yesterday-quiet">No other customer moved outside its usual range.</p>`;
   reportLong.prepend(daily);

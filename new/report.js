@@ -156,7 +156,7 @@ export function reportMarkup() {
         </div>
       </section>
       <section class="report-section account-section" id="account-priorities" aria-labelledby="account-heading">
-        <h2 id="account-heading">${reportCopy('Large-base accounts separate leaders from reactivation risks, Account priorities: scale and recurrence', 'Account priorities: scale and recurrence')}</h2>
+        <h2 id="account-heading">${reportCopy('Large accounts reveal adoption leaders and reactivation risks.', 'Account priorities: scale and recurrence')}</h2>
         ${finding(reportCopy('Nykaa leads at 435 of 515 Explorers (84.47%). Yahoo has 213 monthly Explorers with no activity in the last 7 days.', 'Nykaa leads: 435 of 515 Explorers (84.47%). Yahoo has 213 monthly Explorers inactive in the last week.', 'Nykaa leads at 84.47%; Yahoo has 213 monthly Explorers to reactivate.'))}
         ${finding(reportCopy('Conoco and Blend are near 46% recurrence; focus on more consistent use among their existing Explorer bases.', 'Conoco and Blend are near 46% recurrence: build more consistent Explorer usage.', 'Build habits at Conoco and Blend, both near 46% Explorer recurrence.'))}
         ${explorerChart()}
