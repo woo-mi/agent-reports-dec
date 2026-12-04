@@ -1,5 +1,7 @@
 import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=b0c8faa0';
 import { sidebarMarkup, initSidebar } from './sidebar.js?v=c53ab233';
+import { prepareTypographyDecorations, updateTypographyDecorations } from './typography-decorations.js?v=a88db0fc';
+import { initSavedDrafts } from './saved-drafts.js?v=ffe7c342';
 
 document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();
 document.querySelector('#report').innerHTML = reportMarkup();
@@ -201,6 +203,8 @@ if (!location.hash && reportNavigation?.type !== 'back_forward') {
 }
 
 const report = document.querySelector('#report');
+prepareTypographyDecorations(report);
+let draftManager = null;
 const widthSelector = document.querySelector('#report-width');
 const widthOptions = [968, 880, 720, 640];
 const lengthButtons = [...document.querySelectorAll('.report-length-control [data-report-view]')];
@@ -234,24 +238,50 @@ function lengthForHash(fallback) {
   if (sectionType === 'full') return ['short', 'mid'].includes(fallback) ? fallback : 'long';
   return fallback;
 }
-const weightOptions = [600, 500, 400];
+const weightOptions = [700, 600, 500, 400];
 const typographyControls = [
-  { id: 'report-title-size', param: 'title', variable: '--report-title-size', options: [24, 32, 40], defaultValue: 40, unit: 'px' },
+  { id: 'report-title-size', param: 'title', variable: '--report-title-size', options: [24, 32, 36, 40, 44, 48], defaultValue: 40, unit: 'px' },
   { id: 'report-title-weight', param: 'titleWeight', variable: '--report-title-weight', options: weightOptions, defaultValue: 600 },
-  { id: 'report-metric-size', param: 'metric', variable: '--report-metric-size', options: [24, 32, 40], defaultValue: 40, unit: 'px' },
+  { id: 'report-metric-size', param: 'metric', variable: '--report-metric-size', options: [24, 28, 30, 32, 34, 36, 40, 48], defaultValue: 40, unit: 'px' },
   { id: 'report-metric-weight', param: 'metricWeight', variable: '--report-metric-weight', options: weightOptions, defaultValue: 600 },
-  { id: 'report-card-metric-size', param: 'cardMetric', variable: '--report-card-metric-size', options: [24, 32, 40], defaultValue: 40, unit: 'px' },
+  { id: 'report-card-metric-size', param: 'cardMetric', variable: '--report-card-metric-size', options: [24, 32, 40, 48], defaultValue: 40, unit: 'px' },
+  { id: 'report-card-metric-weight', param: 'cardMetricWeight', variable: '--report-card-metric-weight', options: weightOptions, defaultValue: 600 },
+  { id: 'report-kpi-title-size', param: 'kpiTitle', variable: '--report-kpi-title-size', options: [12, 14, 16, 18, 20, 24], defaultValue: 16, unit: 'px' },
+  { id: 'report-kpi-title-weight', param: 'kpiTitleWeight', variable: '--report-kpi-title-weight', options: weightOptions, defaultValue: 600 },
   { id: 'report-metric-label-size', param: 'metricLabel', variable: '--report-metric-label-size', options: [12, 13, 14, 15, 16], defaultValue: 14, unit: 'px' },
-  { id: 'report-heading-size', param: 'heading', variable: '--report-heading-size', options: [20, 24, 32, 40], defaultValue: 32, unit: 'px' },
+  { id: 'report-heading-size', param: 'heading', variable: '--report-heading-size', options: [20, 24, 26, 28, 30, 32, 40], defaultValue: 32, unit: 'px' },
   { id: 'report-heading-weight', param: 'headingWeight', variable: '--report-heading-weight', options: weightOptions, defaultValue: 600 },
-  { id: 'report-subheading-size', param: 'subheading', variable: '--report-subheading-size', options: [16, 18, 20, 24], defaultValue: 20, unit: 'px' },
-  { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [14, 15, 16, 18, 20], defaultValue: 16, unit: 'px' },
+  { id: 'report-subheading-size', param: 'subheading', variable: '--report-subheading-size', options: [14, 16, 18, 20, 24], defaultValue: 20, unit: 'px' },
+  { id: 'report-subheading-weight', param: 'subheadingWeight', variable: '--report-subheading-weight', options: weightOptions, defaultValue: 600 },
+  { id: 'report-label-size', param: 'label', variable: '--report-label-size', options: [12.4, 13.2, 14, 16], defaultValue: 14, unit: 'px' },
+  { id: 'report-label-weight', param: 'labelWeight', variable: '--report-label-weight', options: weightOptions, defaultValue: 600 },
+  { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [14, 15, 16, 18, 20, 22, 24], defaultValue: 16, unit: 'px' },
   { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
   { id: 'report-section-gap', param: 'sectionGap', variable: '--report-section-gap', options: [24, 32, 40, 48, 56, 64, 72, 80, 88, 96], defaultValue: 72, unit: 'px' },
   { id: 'report-cards-gap', param: 'cardsGap', variable: '--report-cards-gap', options: [24, 32, 40, 48, 56, 64, 72], defaultValue: 48, unit: 'px' },
-  { id: 'report-link-size', param: 'link', variable: '--report-link-size', options: [12, 13, 14, 15, 16], defaultValue: 14, unit: 'px' },
+  { id: 'report-link-size', param: 'link', variable: '--report-link-size', options: [12, 13, 14, 15, 16, 18, 20], defaultValue: 14, unit: 'px' },
   { id: 'report-link-gap', param: 'linkGap', variable: '--report-link-gap', options: [4, 6, 8, 12], defaultValue: 8, unit: 'px' },
-  { id: 'report-link-weight', param: 'linkWeight', variable: '--report-link-weight', options: [600, 500, 400], defaultValue: 400 },
+  { id: 'report-link-weight', param: 'linkWeight', variable: '--report-link-weight', options: weightOptions, defaultValue: 400 },
+].map(control => ({ ...control, element: document.getElementById(control.id) }));
+
+const fontFamilies = {
+  inter: 'Inter, Arial, sans-serif',
+  'instrument-serif': '"Instrument Serif", Georgia, serif',
+  'source-serif-4': '"Source Serif 4", Georgia, serif',
+  newsreader: '"Newsreader", Georgia, serif',
+  literata: '"Literata", Georgia, serif',
+  'ibm-plex-serif': '"IBM Plex Serif", Georgia, serif',
+};
+const fontControls = [
+  { id: 'report-title-font', param: 'titleFont', variable: '--report-title-font', weightId: 'report-title-weight' },
+  { id: 'report-heading-font', param: 'headingFont', variable: '--report-heading-font', weightId: 'report-heading-weight' },
+].map(control => ({ ...control, element: document.getElementById(control.id), weightElement: document.getElementById(control.weightId) }));
+const validFont = value => Object.hasOwn(fontFamilies, value) ? value : 'inter';
+const toggleControls = [
+  { id: 'report-labels', param: 'labels', defaultValue: 'off', stateSelector: '.labels-state' },
+  { id: 'report-glyphs', param: 'glyphs', defaultValue: 'off', stateSelector: '.glyphs-state' },
+  { id: 'report-main-dividers', param: 'mainDividers', defaultValue: 'off', stateSelector: '.main-dividers-state' },
+  { id: 'report-sub-dividers', param: 'subDividers', defaultValue: 'on', stateSelector: '.sub-dividers-state' },
 ].map(control => ({ ...control, element: document.getElementById(control.id) }));
 
 function validOption(value, options, fallback) {
@@ -292,6 +322,19 @@ function applyReportVersion(updateUrl = false) {
   const width = validOption(widthSelector.value, widthOptions, 640);
   widthSelector.value = String(width);
   report.style.setProperty('--content-width', `${width}px`);
+  for (const control of fontControls) {
+    const value = validFont(control.element.value);
+    const regularOnly = value === 'instrument-serif';
+    control.element.value = value;
+    for (const option of control.weightElement.options) {
+      option.disabled = regularOnly && option.value !== '400';
+      option.hidden = option.disabled;
+    }
+    control.weightElement.disabled = regularOnly;
+    if (regularOnly) control.weightElement.value = '400';
+    report.style.setProperty(control.variable, fontFamilies[value]);
+    report.dataset[control.param] = value;
+  }
   for (const control of typographyControls) {
     const value = validOption(control.element.value, control.options, control.defaultValue);
     control.element.value = String(value);
@@ -301,7 +344,17 @@ function applyReportVersion(updateUrl = false) {
   url.searchParams.set('w', width);
   url.searchParams.set('length', reportLength);
   for (const control of typographyControls) url.searchParams.set(control.param, control.element.value);
+  for (const control of fontControls) url.searchParams.set(control.param, control.element.value);
+  for (const control of toggleControls) {
+    const value = control.element.getAttribute('aria-checked') === 'true' ? 'on' : 'off';
+    report.dataset[control.param] = value;
+    control.element.querySelector(control.stateSelector).textContent = value === 'on' ? 'On' : 'Off';
+    url.searchParams.set(control.param, value);
+  }
+  report.dataset.metricSize = document.querySelector('#report-metric-size').value;
+  report.dataset.cardMetricSize = document.querySelector('#report-card-metric-size').value;
   applyChoices(url);
+  updateTypographyDecorations(report);
   if (updateUrl) history.replaceState(null, '', url);
   for (const link of report.querySelectorAll('a[data-report-view]')) {
     const linkUrl = new URL(url);
@@ -309,6 +362,7 @@ function applyReportVersion(updateUrl = false) {
     linkUrl.searchParams.set('length', link.dataset.reportView);
     link.href = linkUrl.href;
   }
+  draftManager?.refresh();
 }
 
 function restoreReportVersion() {
@@ -325,14 +379,63 @@ function restoreReportVersion() {
     control.element.value = String(validOption(params.get(control.param), control.options, control.defaultValue));
   }
   for (const control of choiceControls) control.element.value = params.get(control.param) || control.defaultValue;
+  for (const control of fontControls) control.element.value = validFont(params.get(control.param));
+  for (const control of toggleControls) {
+    const value = params.get(control.param);
+    control.element.setAttribute('aria-checked', String((value === 'on' || value === 'off' ? value : control.defaultValue) === 'on'));
+  }
   applyReportVersion();
 }
 
 widthSelector.addEventListener('change', () => applyReportVersion(true));
 for (const control of typographyControls) control.element.addEventListener('change', () => applyReportVersion(true));
 for (const control of choiceControls) control.element.addEventListener('change', () => applyReportVersion(true));
+for (const control of fontControls) control.element.addEventListener('change', () => applyReportVersion(true));
+for (const control of toggleControls) control.element.addEventListener('click', () => {
+  control.element.setAttribute('aria-checked', String(control.element.getAttribute('aria-checked') !== 'true'));
+  applyReportVersion(true);
+});
 window.addEventListener('popstate', restoreReportVersion);
 restoreReportVersion();
+
+function normalizeDraftSettings(raw = {}) {
+  const settings = {
+    w: String(validOption(raw.w, widthOptions, 640)),
+    length: lengthOptions.includes(raw.length) ? raw.length : 'long',
+  };
+  for (const control of typographyControls) settings[control.param] = String(validOption(raw[control.param], control.options, control.defaultValue));
+  for (const control of choiceControls) settings[control.param] = control.options.includes(raw[control.param]) ? raw[control.param] : control.defaultValue;
+  for (const control of toggleControls) settings[control.param] = ['on', 'off'].includes(raw[control.param]) ? raw[control.param] : control.defaultValue;
+  for (const control of fontControls) {
+    settings[control.param] = validFont(raw[control.param]);
+    if (settings[control.param] === 'instrument-serif') {
+      const weight = typographyControls.find(item => item.id === control.weightId);
+      settings[weight.param] = '400';
+    }
+  }
+  return settings;
+}
+
+function captureDraftSettings() {
+  const settings = { w: widthSelector.value, length: reportLength };
+  for (const control of [...typographyControls, ...choiceControls, ...fontControls]) settings[control.param] = control.element.value;
+  for (const control of toggleControls) settings[control.param] = report.dataset[control.param];
+  return normalizeDraftSettings(settings);
+}
+
+function restoreDraftSettings(raw) {
+  const settings = normalizeDraftSettings(raw);
+  const lengthChanged = reportLength !== settings.length;
+  widthSelector.value = settings.w;
+  for (const control of [...typographyControls, ...choiceControls, ...fontControls]) control.element.value = settings[control.param];
+  for (const control of toggleControls) control.element.setAttribute('aria-checked', String(settings[control.param] === 'on'));
+  renderReportLength(settings.length);
+  const url = new URL(location.href);
+  url.hash = '';
+  history.replaceState(null, '', url);
+  applyReportVersion(true);
+  if (lengthChanged) window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+}
 
 function switchReportLength(value) {
   if (!lengthOptions.includes(value)) return;
@@ -446,6 +549,8 @@ document.querySelector('#typography-close').addEventListener('click', () => clos
 document.querySelector('#typography-reset').addEventListener('click', () => {
   for (const control of typographyControls) control.element.value = String(control.defaultValue);
   for (const control of choiceControls) if (!control.content) control.element.value = control.defaultValue;
+  for (const control of fontControls) control.element.value = 'inter';
+  for (const control of toggleControls) control.element.setAttribute('aria-checked', String(control.defaultValue === 'on'));
   applyReportVersion(true);
 });
 document.addEventListener('pointerdown', event => {
@@ -572,3 +677,4 @@ if(document.querySelector('#activity-table-body'))refreshActivity();
 
 document.querySelector('a[href="#zero-activity-rows"]')?.addEventListener('click',event=>{event.preventDefault();const rowIndex=activityRows.findIndex(row=>row.customer==='avtal'&&row.role==='Admin');currentPage=Math.floor(rowIndex/(Number(pageSize?.value)||10));refreshActivity();document.querySelector('#zero-activity-rows')?.scrollIntoView({block:'center'});history.replaceState(null,'','#zero-activity-rows')});
 
+draftManager = initSavedDrafts({ capture: captureDraftSettings, restore: restoreDraftSettings, notify: toast });

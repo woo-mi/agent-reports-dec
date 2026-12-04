@@ -3,12 +3,13 @@
 </head><body>
 
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
-    <link rel="stylesheet" href="./app.css?v=964e3e10">
+    <link rel="stylesheet" href="./app.css?v=0fee4b92">
     <link rel="stylesheet" href="./sidebar.css">
     <link rel="stylesheet" href="./report.css?v=link2">
     <link rel="stylesheet" href="./charts.css?v=link2">
     <link rel="stylesheet" href="./links.css?v=92ecb4cf">
-    <script type="module" src="./app.js?v=44bc6415"></script>
+    <link rel="stylesheet" href="./typography.css?v=820a1ad7">
+    <script type="module" src="./app.js?v=bf01be3f"></script>
     <style>body { background: #fff; color: #202124; } .report-actions-menu #print-report { display: none; }</style>
     <script>document.body.dataset.petVersion = 'v3'; document.body.classList.add('pet-sidebar-collapsed');</script>
 <a class="skip-link" href="#report">Skip to report</a>
@@ -93,41 +94,57 @@
           <h2 id="typography-heading">Typography</h2>
           <button id="typography-close" class="typography-close" type="button" aria-label="Close typography controls"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
         </header>
-        <div class="typography-columns" aria-hidden="true"><span>Style</span><span>Size</span><span>Weight</span></div>
+        <div class="typography-columns" aria-hidden="true"><span>Style</span><span>Size</span><span>Weight</span><span>Font</span></div>
         <div class="typography-row">
           <span>Report title</span>
-          <select class="typography-field" id="report-title-size" aria-label="Report title size in pixels"><option value="40" selected>40</option><option value="32">32</option><option value="24">24</option></select>
-          <select class="typography-field" id="report-title-weight" aria-label="Report title weight"><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
+          <select class="typography-field" id="report-title-size" aria-label="Report title size in pixels"><option value="48">48</option><option value="44">44</option><option value="40" selected>40</option><option value="36">36</option><option value="32">32</option><option value="24">24</option></select>
+          <select class="typography-field" id="report-title-weight" aria-label="Report title weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
+          <select class="typography-field typography-font-field" id="report-title-font" aria-label="Report title font"><option value="inter" selected>Inter</option><option value="instrument-serif">Instrument Serif</option><option value="source-serif-4">Source Serif 4</option><option value="newsreader">Newsreader</option><option value="literata">Literata</option><option value="ibm-plex-serif">IBM Plex Serif</option></select>
+        </div>
+        <div class="typography-row">
+          <span>Section headings</span>
+          <select class="typography-field" id="report-heading-size" aria-label="Section headings size in pixels"><option value="40">40</option><option value="32" selected>32</option><option value="30">30</option><option value="28">28</option><option value="26">26</option><option value="24">24</option><option value="20">20</option></select>
+          <select class="typography-field" id="report-heading-weight" aria-label="Section headings weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
+          <select class="typography-field typography-font-field" id="report-heading-font" aria-label="Section headings font"><option value="inter" selected>Inter</option><option value="instrument-serif">Instrument Serif</option><option value="source-serif-4">Source Serif 4</option><option value="newsreader">Newsreader</option><option value="literata">Literata</option><option value="ibm-plex-serif">IBM Plex Serif</option></select>
+        </div>
+        <div class="typography-row">
+          <span>Insight titles</span>
+          <select class="typography-field" id="report-subheading-size" aria-label="Insight titles size in pixels"><option value="24">24</option><option value="20" selected>20</option><option value="18">18</option><option value="16">16</option><option value="14">14</option></select>
+          <select class="typography-field" id="report-subheading-weight" aria-label="Insight titles weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
+        </div>
+        <div class="typography-row">
+          <span>Body text</span>
+          <select class="typography-field" id="report-text-size" aria-label="Body text size in pixels"><option value="24">24</option><option value="22">22</option><option value="20">20</option><option value="18">18</option><option value="16" selected>16</option><option value="15">15</option><option value="14">14</option></select>
+          <select class="typography-field" id="report-body-weight" aria-label="Body text weight"><option value="700">Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
+        </div>
+        <div class="typography-row">
+          <span>KPI card titles</span>
+          <select class="typography-field" id="report-kpi-title-size" aria-label="KPI card titles size in pixels"><option value="24">24</option><option value="20">20</option><option value="18">18</option><option value="16" selected>16</option><option value="14">14</option><option value="12">12</option></select>
+          <select class="typography-field" id="report-kpi-title-weight" aria-label="KPI card titles weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
+        </div>
+        <div class="typography-row">
+          <span>KPI card numbers</span>
+          <select class="typography-field" id="report-card-metric-size" aria-label="KPI card numbers size in pixels"><option value="48">48</option><option value="40" selected>40</option><option value="32">32</option><option value="24">24</option></select>
+          <select class="typography-field" id="report-card-metric-weight" aria-label="KPI card numbers weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
         </div>
         <div class="typography-row">
           <span>Executive metrics</span>
-          <select class="typography-field" id="report-metric-size" aria-label="Executive metrics size in pixels"><option value="40" selected>40</option><option value="32">32</option><option value="24">24</option></select>
-          <select class="typography-field" id="report-metric-weight" aria-label="Executive metrics weight"><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
-        </div>
-        <div class="typography-row">
-          <span>Card numbers</span>
-          <select class="typography-field" id="report-card-metric-size" aria-label="Summary card number size in pixels"><option value="40" selected>40</option><option value="32">32</option><option value="24">24</option></select>
-          <span></span>
+          <select class="typography-field" id="report-metric-size" aria-label="Executive metrics size in pixels"><option value="48">48</option><option value="40" selected>40</option><option value="36">36</option><option value="34">34</option><option value="32">32</option><option value="30">30</option><option value="28">28</option><option value="24">24</option></select>
+          <select class="typography-field" id="report-metric-weight" aria-label="Executive metrics weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
         </div>
         <div class="typography-row">
           <span>Line under metrics</span>
           <select class="typography-field" id="report-metric-label-size" aria-label="Size of the line under each metric, in pixels"><option value="16">16</option><option value="15">15</option><option value="14" selected>14</option><option value="13">13</option><option value="12">12</option></select>
-          <span></span>
         </div>
         <div class="typography-row">
-          <span>Section headings</span>
-          <select class="typography-field" id="report-heading-size" aria-label="Section headings size in pixels"><option value="40">40</option><option value="32" selected>32</option><option value="24">24</option><option value="20">20</option></select>
-          <select class="typography-field" id="report-heading-weight" aria-label="Section headings weight"><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
+          <span>Section labels</span>
+          <select class="typography-field" id="report-label-size" aria-label="Section labels size in pixels"><option value="16">16</option><option value="14" selected>14</option><option value="13.2">13.2</option><option value="12.4">12.4</option></select>
+          <select class="typography-field" id="report-label-weight" aria-label="Section labels weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
         </div>
         <div class="typography-row">
-          <span>Subheadings</span>
-          <select class="typography-field" id="report-subheading-size" aria-label="Subheading size in pixels"><option value="24">24</option><option value="20" selected>20</option><option value="18">18</option><option value="16">16</option></select>
-          <span></span>
-        </div>
-        <div class="typography-row">
-          <span>Body text</span>
-          <select class="typography-field" id="report-text-size" aria-label="Body text size in pixels"><option value="20">20</option><option value="18">18</option><option value="16" selected>16</option><option value="15">15</option><option value="14">14</option></select>
-          <select class="typography-field" id="report-body-weight" aria-label="Body text weight"><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
+          <span>Link text</span>
+          <select class="typography-field" id="report-link-size" aria-label="Link text size in pixels"><option value="20">20</option><option value="18">18</option><option value="16">16</option><option value="15">15</option><option value="14" selected>14</option><option value="13">13</option><option value="12">12</option></select>
+          <select class="typography-field" id="report-link-weight" aria-label="Link text weight"><option value="700">Bold</option><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
         </div>
         <div class="typography-group-label">Spacing</div>
         <div class="typography-row">
@@ -140,11 +157,6 @@
         </div>
         <div class="typography-group-label">Links</div>
         <div class="typography-row">
-          <span>Link text</span>
-          <select class="typography-field" id="report-link-size" aria-label="Link text size in pixels"><option value="16">16</option><option value="15">15</option><option value="14" selected>14</option><option value="13">13</option><option value="12">12</option></select>
-          <select class="typography-field" id="report-link-weight" aria-label="Link text weight"><option value="600">Semibold</option><option value="500">Medium</option><option value="400" selected>Regular</option></select>
-        </div>
-        <div class="typography-row">
           <span>Space above link</span>
           <select class="typography-field typography-span" id="report-link-gap" aria-label="Space between text and the link under it, in pixels"><option value="4">4</option><option value="6">6</option><option value="8" selected>8</option><option value="12">12</option></select>
         </div>
@@ -156,7 +168,28 @@
           <span>Underline</span>
           <select class="typography-field typography-span" id="report-link-underline" aria-label="Link underline"><option value="hover" selected>On hover</option><option value="always">Always</option></select>
         </div>
-        <footer class="typography-panel-footer"><button id="typography-reset" type="button">Reset typography</button></footer>
+        <div class="typography-switch-row">
+          <span id="report-labels-label">Section labels</span>
+          <button id="report-labels" class="typography-switch" type="button" role="switch" aria-checked="false" aria-labelledby="report-labels-label"><span class="labels-state" aria-hidden="true">Off</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+        </div>
+        <div class="typography-switch-row">
+          <span id="report-glyphs-label">Number glyphs</span>
+          <button id="report-glyphs" class="typography-switch" type="button" role="switch" aria-checked="false" aria-labelledby="report-glyphs-label"><span class="glyphs-state" aria-hidden="true">Off</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+        </div>
+        <div class="typography-switch-row">
+          <span id="report-main-dividers-label">Main dividers</span>
+          <button id="report-main-dividers" class="typography-switch" type="button" role="switch" aria-checked="false" aria-labelledby="report-main-dividers-label"><span class="main-dividers-state" aria-hidden="true">Off</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+        </div>
+        <div class="typography-switch-row">
+          <span id="report-sub-dividers-label">Sub dividers</span>
+          <button id="report-sub-dividers" class="typography-switch" type="button" role="switch" aria-checked="true" aria-labelledby="report-sub-dividers-label"><span class="sub-dividers-state" aria-hidden="true">On</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+        </div>
+        <footer class="typography-panel-footer">
+          <button id="typography-reset" type="button">Reset typography</button>
+          <div id="typography-drafts" class="typography-drafts" role="group" aria-label="Saved report drafts" hidden></div>
+          <button id="typography-save-draft" class="typography-save-draft" type="button">Save this draft</button>
+        </footer>
+        <p id="typography-drafts-hint" class="typography-drafts-hint" hidden>Saved in this browser.</p>
       </section>
     </div>
     <div class="toast" id="toast" role="status" hidden></div>

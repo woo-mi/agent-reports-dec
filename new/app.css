@@ -25,6 +25,7 @@
 .typography-toggle:focus,.typography-toggle[aria-expanded="true"]{outline:none;background:#e9edf4}
 .typography-panel{position:absolute;right:0;bottom:calc(100% + 12px);width:360px;max-width:calc(100vw - 80px);max-height:calc(100dvh - 100px);overflow-y:auto;padding:16px;border:1px solid #e4e7ee;border-radius:16px;background:#fff;color:#333444;box-shadow:0 8px 32px #2021241a}
 .typography-panel[hidden]{display:none}
+#typography-panel{width:560px}
 .typography-panel-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
 .typography-panel-header h2{margin:0;font-size:14px;font-weight:600;line-height:20px}
 .typography-close{display:grid;place-items:center;flex-shrink:0;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:#71717a}
@@ -32,11 +33,35 @@
 .typography-columns,.typography-row{display:grid;grid-template-columns:minmax(0,1fr) 48px 92px;align-items:center;gap:8px}
 .typography-columns{margin-bottom:8px;color:#7a7a85;font-size:11px;line-height:16px}
 .typography-row{min-height:40px;margin-top:4px;font-size:13px;line-height:18px}
+#typography-panel .typography-columns,#typography-panel .typography-row{grid-template-columns:minmax(0,1fr) 48px 92px 148px}
+#typography-panel .typography-font-field{grid-column:4}
+#typography-panel .typography-row .typography-span{grid-column:2/-1}
 .typography-field{width:100%;height:32px;min-width:0;appearance:none;border:0;border-radius:8px;background:#f7f9fc;padding:0 8px;color:#333444;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;cursor:pointer}
 .typography-field:hover,.typography-field:focus{outline:none;background:#e9edf4}
 .typography-panel-footer{margin-top:12px;padding-top:12px;border-top:1px solid #eef0f5}
 .typography-panel-footer button{border:0;border-radius:6px;background:transparent;padding:4px 0;color:#71717a;font-size:12px;line-height:18px}
 .typography-panel-footer button:hover,.typography-panel-footer button:focus{outline:none;color:#202124;text-decoration:underline;text-underline-offset:3px}
+.typography-switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid #eef0f5;font-size:13px;line-height:18px}
+.typography-switch{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 0 4px 8px;border:0;border-radius:6px;background:transparent;color:#71717a;font-size:12px;font-weight:500;line-height:18px}
+.typography-switch:focus-visible{outline:2px solid #53566b;outline-offset:2px;background:#e9edf4}
+.typography-switch .switch-track{display:block;position:relative;width:32px;height:18px;border-radius:999px;background:#cbd2dc}
+.typography-switch .switch-thumb{display:block;position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.typography-switch[aria-checked="true"] .switch-track{background:#53566b}
+.typography-switch[aria-checked="true"] .switch-thumb{transform:translateX(14px)}
+#typography-panel .typography-panel-footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#typography-reset{flex-shrink:0}
+.typography-panel-footer button:focus-visible{outline:2px solid #53566b;outline-offset:2px}
+.typography-drafts{display:flex;flex:1 1 120px;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;max-width:100%}
+.typography-drafts[hidden]{display:none}
+.typography-draft{display:inline-flex;align-items:center;min-width:0;max-width:100%;border:1px solid transparent;border-radius:999px;background:#f7f9fc}
+.typography-draft:has(.typography-draft-apply[aria-pressed="true"]){border-color:#d8dce6;background:#e9edf4}
+.typography-panel-footer .typography-draft-apply{min-width:0;padding:5px 6px 5px 10px;border-radius:999px 0 0 999px;color:#53566b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none}
+.typography-draft-apply[aria-pressed="true"]{font-weight:600}
+.typography-panel-footer .typography-draft-remove{display:grid;place-items:center;flex:0 0 24px;width:24px;min-height:28px;padding:0;margin-right:2px;border-radius:50%;color:#8a8a94;font-size:15px;text-decoration:none}
+.typography-panel-footer .typography-draft-apply:hover,.typography-panel-footer .typography-draft-remove:hover{background:#e0e4eb;color:#202124}
+.typography-panel-footer .typography-save-draft{flex-shrink:0;margin-left:auto;padding:6px 12px;border-radius:999px;background:#f0f1f4;color:#53566b;font-weight:500;white-space:nowrap;text-decoration:none}
+.typography-panel-footer .typography-save-draft:hover{background:#e0e4eb;color:#202124}
+.typography-drafts-hint{margin:8px 0 0;color:#8a8a94;font-size:11px;line-height:16px}
 .toolbar-actions{display:flex;align-items:center;gap:8px;margin-left:auto;position:relative}
 .report-toolbar-button{width:28px;height:28px;padding:5px;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:#0000008a}
 .report-toolbar-button img{display:block;width:18px;height:18px}.report-toolbar-button:hover,.report-toolbar-button[aria-expanded="true"]{background:#f0f1f4}
@@ -46,5 +71,7 @@
 .sidebar-backdrop{position:fixed;inset:0;z-index:29;background:#10172855;border:0;border-radius:0}.sidebar-backdrop[hidden]{display:none}
 @media(max-width:900px){.app-workspace{margin-left:48px}.workspace-toolbar{padding:0 16px}.report-canvas{padding:100px 24px 96px}}
 @media(max-width:600px){.report-version-controls{right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 80px);flex-wrap:wrap;justify-content:flex-end}.report-canvas{padding:100px 16px 96px}.toast{bottom:calc(112px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 32px)}}
+@media(max-width:600px){#typography-panel .typography-columns,#typography-panel .typography-row{grid-template-columns:48px 88px minmax(0,1fr)}#typography-panel .typography-columns>span:first-child{display:none}#typography-panel .typography-row{row-gap:6px;margin-top:12px}#typography-panel .typography-row>span:first-child{grid-column:1/-1}#typography-panel .typography-font-field{grid-column:3}#typography-panel .typography-row .typography-span{grid-column:1/-1}}
 @media(max-width:400px){.report-version-controls{gap:6px}.report-version-control{padding:0 8px}.typography-columns,.typography-row{grid-template-columns:minmax(0,1fr) 44px 80px;gap:6px}.typography-row{font-size:12px}}
+@media(max-width:400px){#typography-panel .typography-columns,#typography-panel .typography-row{grid-template-columns:44px 80px minmax(0,1fr)}#typography-panel .typography-font-field{grid-column:1/-1}#typography-panel .typography-columns>span:last-child{display:none}}
 @media print{.pet-sidebar,.owl-profile-menu,.workspace-toolbar,.report-version-controls,.toast,.skip-link,.sidebar-backdrop{display:none!important}.app-workspace{margin:0}.report-canvas{padding:0}article{max-width:none}html{scroll-behavior:auto}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.chart-card,table,tr,.metric-card{break-inside:avoid}h1,h2,h3{break-after:avoid}a{color:inherit;text-decoration:none}}
