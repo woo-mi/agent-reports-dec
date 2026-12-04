@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="./report.css?v=link2">
     <link rel="stylesheet" href="./charts.css?v=link2">
     <link rel="stylesheet" href="./links.css?v=23">
-    <script type="module" src="./app.js?v=79e93542"></script>
+    <script type="module" src="./app.js?v=c76cbd54"></script>
     <style>body { background: #fff; color: #202124; } .report-actions-menu #print-report { display: none; }</style>
     <script>document.body.dataset.petVersion = 'v3'; document.body.classList.add('pet-sidebar-collapsed');</script>
 <a class="skip-link" href="#report">Skip to report</a>
@@ -66,6 +66,11 @@
         <div class="typography-row">
           <span>Structure</span>
           <select class="typography-field typography-span" id="report-top-structure" aria-label="How the top of the report is organized"><option value="original">Original</option><option value="1" selected>1: Summary first</option><option value="2">2: Glance only</option><option value="3">3: Glance + to-dos</option></select>
+        </div>
+        <div class="typography-group-label">Section headings</div>
+        <div class="typography-row">
+          <span>Editorial titles</span>
+          <select class="typography-field typography-span" id="report-editorial-titles" aria-label="Editorial titles"><option value="off" selected>Off</option><option value="on">On · From Old</option></select>
         </div>
         <div class="typography-group-label">Summary cards</div>
         <div class="typography-row">

@@ -1,4 +1,4 @@
-import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=3f08094d';
+import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=b0c8faa0';
 import { sidebarMarkup, initSidebar } from './sidebar.js?v=c53ab233';
 
 document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();
@@ -121,7 +121,7 @@ function cardsCopy(suffix) {
   cards.id = `portfolio-totals-${suffix}`;
   return cards;
 }
-function topSection(option, headingText, className) {
+function topSection(option, headingText, className, originalTitle) {
   const section = document.createElement('section');
   section.className = `report-section top-option ${className}`;
   section.dataset.topOption = option;
@@ -129,6 +129,7 @@ function topSection(option, headingText, className) {
   const heading = document.createElement('h2');
   heading.id = `top-${option}-heading`;
   heading.textContent = headingText;
+  heading.dataset.originalTitle = originalTitle;
   section.append(heading);
   return section;
 }
@@ -140,19 +141,19 @@ function findingsList() {
 }
 if (reportLong && glanceSection && executiveSection) {
   // 1. Executive summary at the top: the three findings, then the cards as the totals behind them.
-  const one = topSection('1', executiveSection.querySelector('h2').textContent, 'executive-section');
+  const one = topSection('1', executiveSection.querySelector('h2').textContent, 'executive-section', 'Executive summary');
   // The cards become a fourth part of the summary, set off by the same divider as the finding rows.
   const glancePart = document.createElement('div');
   glancePart.className = 'summary-glance';
   glancePart.append(cardsCopy('1'));
   one.append(copyOf(executiveSection.querySelector('.report-insights'), '1'), glancePart);
   // 2. At a glance as findings only, then the cards; no Executive summary.
-  const two = topSection('2', glanceSection.querySelector('h2').textContent, 'overview-section');
+  const two = topSection('2', glanceSection.querySelector('h2').textContent, 'overview-section', 'At a glance');
   two.append(findingsList(), cardsCopy('2'));
   // 3. At a glance as findings only, the cards, then "What to do first": the top three actions.
-  const threeGlance = topSection('3', glanceSection.querySelector('h2').textContent, 'overview-section');
+  const threeGlance = topSection('3', glanceSection.querySelector('h2').textContent, 'overview-section', 'At a glance');
   threeGlance.append(findingsList(), cardsCopy('3'));
-  const threeActions = topSection('3b', document.querySelector('#email-actions-heading').textContent, 'actions-section');
+  const threeActions = topSection('3b', document.querySelector('#email-actions-heading').textContent, 'actions-section', 'What to do first');
   threeActions.dataset.topOption = '3';
   const actionsList = copyOf(document.querySelector('#recommended-actions .report-actions'), '3');
   [...actionsList.children].slice(3).forEach(item => item.remove());
@@ -254,11 +255,18 @@ function validOption(value, options, fallback) {
   return options.includes(number) ? number : fallback;
 }
 
+const editorialHeadings = [...report.querySelectorAll('h2[data-original-title]')].map(element => ({
+  element,
+  original: element.dataset.originalTitle,
+  editorial: element.textContent,
+}));
+
 const choiceControls = [
   { id: 'report-link-arrow', param: 'linkArrow', attribute: 'linkArrow', options: ['on', 'off'], defaultValue: 'on' },
   { id: 'report-type', content: true, param: 'type', attribute: 'reportType', options: ['standard', 'daily'], defaultValue: 'standard' },
   { id: 'report-kpi-change', content: true, param: 'change', attribute: 'kpiChange', options: ['none', 'line', 'chip', 'trend', 'both'], defaultValue: 'both' },
   { id: 'report-top-structure', content: true, param: 'top', attribute: 'topStructure', options: ['original', '1', '2', '3'], defaultValue: '1' },
+  { id: 'report-editorial-titles', content: true, param: 'editorialTitles', attribute: 'editorialTitles', options: ['off', 'on'], defaultValue: 'off' },
   { id: 'report-meta-style', content: true, param: 'meta', attribute: 'metaStyle', options: ['a', 'original'], defaultValue: 'a' },
   { id: 'report-metric-labels', content: true, param: 'numberLabels', attribute: 'metricLabels', options: ['a', 'b', 'original'], defaultValue: 'b' },
   { id: 'report-link-underline', param: 'linkUnderline', attribute: 'linkUnderline', options: ['hover', 'always'], defaultValue: 'hover' },
@@ -270,6 +278,9 @@ function applyChoices(url) {
     control.element.value = value;
     report.dataset[control.attribute] = value;
     if (url) url.searchParams.set(control.param, value);
+  }
+  for (const heading of editorialHeadings) {
+    heading.element.textContent = report.dataset.editorialTitles === 'on' ? heading.editorial : heading.original;
   }
 }
 
