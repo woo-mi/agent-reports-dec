@@ -147,6 +147,8 @@
 #report[data-report-type="daily"][data-length="short"] .since-yesterday { display: flex; }
 #report .since-yesterday-heading { display: flex; flex-direction: column; gap: 4px; }
 #report .since-yesterday-heading p { margin: 0; font-size: 14px; line-height: 20px; color: var(--report-secondary); }
+/* Add 8px to the section's 24px gap to match the executive insight spacing. */
+#report .since-yesterday > .report-takeaways { margin-top: 8px; }
 #report .since-yesterday-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 #report .since-yesterday-item p { margin: 0; }
 #report .since-yesterday-lead { font-weight: var(--report-strong-weight, 600); color: var(--report-primary); }
