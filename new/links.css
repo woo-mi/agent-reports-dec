@@ -85,7 +85,7 @@
 #report .insight-description-b { display: none; }
 #report[data-metric-labels="b"][data-length="long"] .insight-copy > p[data-report-modes] { display: none; }
 #report[data-metric-labels="b"][data-length="long"] .insight-description-b { display: block; }
-#report .insight-description-b strong { font-weight: var(--report-strong-weight, 600); color: var(--report-primary); }
+#report .insight-description-b strong { font-weight: var(--report-strong-weight, 600); color: inherit; }
 
 /* Content panel reuses the Typography panel's look; its first group label
    needs no rule above it. */
