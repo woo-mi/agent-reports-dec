@@ -244,7 +244,7 @@ const typographyControls = [
   { id: 'report-subheading-size', param: 'subheading', variable: '--report-subheading-size', options: [16, 18, 20, 24], defaultValue: 20, unit: 'px' },
   { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [14, 15, 16, 18, 20], defaultValue: 16, unit: 'px' },
   { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
-  { id: 'report-cards-gap', param: 'cardsGap', variable: '--report-cards-gap', options: [24, 32, 40, 48], defaultValue: 48, unit: 'px' },
+  { id: 'report-cards-gap', param: 'cardsGap', variable: '--report-cards-gap', options: [24, 32, 40, 48, 56, 64, 72], defaultValue: 48, unit: 'px' },
   { id: 'report-link-size', param: 'link', variable: '--report-link-size', options: [12, 13, 14, 15, 16], defaultValue: 14, unit: 'px' },
   { id: 'report-link-gap', param: 'linkGap', variable: '--report-link-gap', options: [4, 6, 8, 12], defaultValue: 8, unit: 'px' },
   { id: 'report-link-weight', param: 'linkWeight', variable: '--report-link-weight', options: [600, 500, 400], defaultValue: 400 },
