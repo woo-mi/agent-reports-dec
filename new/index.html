@@ -3,7 +3,7 @@
 </head><body>
 
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
-    <link rel="stylesheet" href="./app.css?v=0fee4b92">
+    <link rel="stylesheet" href="./app.css?v=e8eced67">
     <link rel="stylesheet" href="./sidebar.css">
     <link rel="stylesheet" href="./report.css?v=adbd4b1a">
     <link rel="stylesheet" href="./charts.css?v=link2">
@@ -137,7 +137,10 @@
           <select class="typography-field" id="report-metric-label-size" aria-label="Size of the line under each metric, in pixels"><option value="16">16</option><option value="15">15</option><option value="14" selected>14</option><option value="13">13</option><option value="12">12</option></select>
         </div>
         <div class="typography-row">
-          <span>Section labels</span>
+          <span class="typography-label-with-toggle">
+            <span id="report-labels-label">Section labels</span>
+            <button id="report-labels" class="typography-switch" type="button" role="switch" aria-checked="false" aria-labelledby="report-labels-label"><span class="labels-state" aria-hidden="true">Off</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
+          </span>
           <select class="typography-field" id="report-label-size" aria-label="Section labels size in pixels"><option value="16">16</option><option value="14" selected>14</option><option value="13.2">13.2</option><option value="12.4">12.4</option></select>
           <select class="typography-field" id="report-label-weight" aria-label="Section labels weight"><option value="700">Bold</option><option value="600" selected>Semibold</option><option value="500">Medium</option><option value="400">Regular</option></select>
         </div>
@@ -167,10 +170,6 @@
         <div class="typography-row">
           <span>Underline</span>
           <select class="typography-field typography-span" id="report-link-underline" aria-label="Link underline"><option value="hover" selected>On hover</option><option value="always">Always</option></select>
-        </div>
-        <div class="typography-switch-row">
-          <span id="report-labels-label">Section labels</span>
-          <button id="report-labels" class="typography-switch" type="button" role="switch" aria-checked="false" aria-labelledby="report-labels-label"><span class="labels-state" aria-hidden="true">Off</span><span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span></button>
         </div>
         <div class="typography-switch-row">
           <span id="report-glyphs-label">Number glyphs</span>
