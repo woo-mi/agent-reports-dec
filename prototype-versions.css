@@ -34,16 +34,16 @@
 .prototype-version-selector > a:hover { background: #f0f1f4; color: #333444; }
 .prototype-version-selector > a[aria-current='page'] { background: #e9edf4; color: #333444; font-weight: 600; }
 .prototype-version-selector > a:focus-visible { outline: 2px solid #0069e0; outline-offset: 2px; }
+.workspace-toolbar > .prototype-version-selector { margin-left: 16px; }
 .prototype-version-selector--floating {
   position: fixed;
   z-index: 1000;
   right: calc(24px + env(safe-area-inset-right, 0px));
-  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  top: calc(6px + env(safe-area-inset-top, 0px));
 }
 @media (max-width: 600px) {
   .prototype-version-selector--floating {
     right: calc(16px + env(safe-area-inset-right, 0px));
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   }
 }
 @media print { .prototype-version-selector { display: none !important; } }

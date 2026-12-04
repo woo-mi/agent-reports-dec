@@ -41,6 +41,6 @@ export function mountPrototypeVersions({ version, container = document.body }) {
     nav.append(link);
   }
 
-  container.prepend(nav);
+  container.append(nav);
   return nav;
 }
