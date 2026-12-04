@@ -175,7 +175,7 @@ if (reportLong) {
   const daily = document.createElement('section');
   daily.className = 'report-section overview-section since-yesterday';
   daily.setAttribute('aria-labelledby', 'since-yesterday-heading');
-  daily.innerHTML = `<div class="since-yesterday-heading"><h2 id="since-yesterday-heading">Since yesterday</h2><p>Compared with Friday, Oct 9</p></div>
+  daily.innerHTML = `<div class="since-yesterday-heading"><h2 id="since-yesterday-heading" data-original-title="Since yesterday">Avtal returns and Zoro picks up, while Yahoo and Conoco decline.</h2><p>Compared with Friday, Oct 9</p></div>
     <ul class="report-takeaways">${sinceYesterday.map(([symbol, lead, detail]) => `<li><span class="takeaway-symbol" aria-hidden="true">${symbol}</span><div class="since-yesterday-item"><p class="since-yesterday-lead">${lead}</p><p class="since-yesterday-detail">${detail}</p></div></li>`).join('')}</ul>
     <p class="since-yesterday-quiet">No other customer moved outside its usual range.</p>`;
   reportLong.prepend(daily);
@@ -247,7 +247,7 @@ const typographyControls = [
   { id: 'report-subheading-size', param: 'subheading', variable: '--report-subheading-size', options: [16, 18, 20, 24], defaultValue: 20, unit: 'px' },
   { id: 'report-text-size', param: 't', variable: '--report-body-size', options: [14, 15, 16, 18, 20], defaultValue: 16, unit: 'px' },
   { id: 'report-body-weight', param: 'bodyWeight', variable: '--report-body-weight', options: weightOptions, defaultValue: 400 },
-  { id: 'report-section-gap', param: 'sectionGap', variable: '--report-section-gap', options: [24, 32, 40, 48, 56, 64, 72], defaultValue: 72, unit: 'px' },
+  { id: 'report-section-gap', param: 'sectionGap', variable: '--report-section-gap', options: [24, 32, 40, 48, 56, 64, 72, 80, 88, 96], defaultValue: 72, unit: 'px' },
   { id: 'report-cards-gap', param: 'cardsGap', variable: '--report-cards-gap', options: [24, 32, 40, 48, 56, 64, 72], defaultValue: 48, unit: 'px' },
   { id: 'report-link-size', param: 'link', variable: '--report-link-size', options: [12, 13, 14, 15, 16], defaultValue: 14, unit: 'px' },
   { id: 'report-link-gap', param: 'linkGap', variable: '--report-link-gap', options: [4, 6, 8, 12], defaultValue: 8, unit: 'px' },
