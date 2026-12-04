@@ -1,4 +1,4 @@
-import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=d617922a';
+import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=623dcbf0';
 import { sidebarMarkup, initSidebar } from './sidebar.js?v=c53ab233';
 import { prepareTypographyDecorations, updateTypographyDecorations } from './typography-decorations.js?v=a88db0fc';
 import { initSavedDrafts } from './saved-drafts.js?v=ffe7c342';

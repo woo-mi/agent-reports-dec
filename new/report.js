@@ -109,7 +109,7 @@ function emailReportMarkup() {
       <div class="email-metrics" aria-label="Key report metrics">${metrics.map(([label, value, context]) => `<div class="email-metric"><h3>${label}</h3><p class="executive-value">${value}</p><p class="email-metric-context">${context}</p></div>`).join('')}</div>
     </section>
     <section class="report-section email-actions" aria-labelledby="email-actions-heading">
-      <h2 id="email-actions-heading" data-original-title="Priority actions">Start with Yahoo and Zoro, then build more consistent usage.</h2>
+      <h2 id="email-actions-heading" data-original-title="Priority actions">Start with Yahoo and Zoro, then deepen usage.</h2>
       <ol class="report-actions">${priorities.map(([title, body], index) => `<li><span class="action-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span><div><h3>${title}</h3><p>${body}</p></div></li>`).join('')}</ol>
     </section>
     <footer class="email-report-footer">
@@ -145,7 +145,7 @@ export function reportMarkup() {
         </div>
       </section>
       <section class="report-section executive-section" id="executive-summary" aria-labelledby="executive-heading">
-        <h2 id="executive-heading" data-original-title="Executive summary">Yahoo and Zoro need re-engagement, while 14 customers need investigation.</h2>
+        <h2 id="executive-heading" data-original-title="Executive summary">Yahoo and Zoro lag; 14 customers need investigation.</h2>
         <div class="report-insights">${insights.map(([title, body, metric, label, link, href], index) => `<div class="report-insight"><div class="insight-copy"><h3>${reportCopy(title, title, shortInsightTitles[index])}</h3><p data-report-modes="long mid">${reportCopy(body, midInsights[index])}</p>${sourceLink(link, href)}</div><div class="insight-metric"><p class="executive-value">${metric}</p><p>${label}</p></div></div>`).join('')}</div>
       </section>
       <section class="report-section coverage-section" id="coverage-retention" aria-labelledby="coverage-heading">
