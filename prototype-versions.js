@@ -24,7 +24,7 @@ export function mountPrototypeVersions({ version, container = document.body }) {
   nav.setAttribute('aria-label', 'Prototype version');
   if (container === document.body) nav.classList.add('prototype-version-selector--floating');
 
-  for (const [value, label] of [['new', 'New'], ['woomi', 'Woomi']]) {
+  for (const [value, label] of [['new', 'New'], ['woomi', 'Old']]) {
     const link = document.createElement('a');
     link.dataset.prototypeVersion = value;
     link.textContent = label;
