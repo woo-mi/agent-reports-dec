@@ -1,4 +1,4 @@
-import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=b23d6a5e';
+import { reportMarkup, activityRows, activityRowsMarkup, sourceRowCount } from './report.js?v=3f08094d';
 import { sidebarMarkup, initSidebar } from './sidebar.js?v=c53ab233';
 
 document.querySelector('#app-sidebar').innerHTML = sidebarMarkup();
@@ -140,19 +140,19 @@ function findingsList() {
 }
 if (reportLong && glanceSection && executiveSection) {
   // 1. Executive summary at the top: the three findings, then the cards as the totals behind them.
-  const one = topSection('1', 'Executive summary', 'executive-section');
+  const one = topSection('1', executiveSection.querySelector('h2').textContent, 'executive-section');
   // The cards become a fourth part of the summary, set off by the same divider as the finding rows.
   const glancePart = document.createElement('div');
   glancePart.className = 'summary-glance';
   glancePart.append(cardsCopy('1'));
   one.append(copyOf(executiveSection.querySelector('.report-insights'), '1'), glancePart);
   // 2. At a glance as findings only, then the cards; no Executive summary.
-  const two = topSection('2', 'At a glance', 'overview-section');
+  const two = topSection('2', glanceSection.querySelector('h2').textContent, 'overview-section');
   two.append(findingsList(), cardsCopy('2'));
   // 3. At a glance as findings only, the cards, then "What to do first": the top three actions.
-  const threeGlance = topSection('3', 'At a glance', 'overview-section');
+  const threeGlance = topSection('3', glanceSection.querySelector('h2').textContent, 'overview-section');
   threeGlance.append(findingsList(), cardsCopy('3'));
-  const threeActions = topSection('3b', 'What to do first', 'actions-section');
+  const threeActions = topSection('3b', document.querySelector('#email-actions-heading').textContent, 'actions-section');
   threeActions.dataset.topOption = '3';
   const actionsList = copyOf(document.querySelector('#recommended-actions .report-actions'), '3');
   [...actionsList.children].slice(3).forEach(item => item.remove());
