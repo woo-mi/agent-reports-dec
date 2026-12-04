@@ -1,0 +1,149 @@
+/* Link style exploration: overrides on top of the copied report styles.
+   Size, weight, arrow and underline come from the Typography panel. */
+.report-source {
+  font-size: var(--report-link-size, 14px);
+  font-weight: var(--report-link-weight, 400);
+  line-height: 1.6;
+}
+#report[data-link-underline="always"] .report-source {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--report-link) 40%, transparent);
+  text-underline-offset: 3px;
+}
+#report[data-link-underline="always"] .report-source:hover { text-decoration-color: currentColor; }
+
+/* Up-and-right arrow drawn from the link's own color, so it scales with the text. */
+#report[data-link-arrow="on"] .report-source:not(.email-full-report)::after {
+  content: "";
+  display: inline-block;
+  width: .85em;
+  height: .85em;
+  margin-left: .2em;
+  vertical-align: -.1em;
+  background-color: currentColor;
+  -webkit-mask: var(--link-arrow) center / contain no-repeat;
+  mask: var(--link-arrow) center / contain no-repeat;
+}
+.report-document { --link-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12 12 4M5.5 4H12v6.5'/%3E%3C/svg%3E"); }
+
+/* Panel: group label and selects that span both columns. */
+.typography-group-label { margin: 16px 0 0; padding-top: 12px; border-top: 1px solid #eef0f5; color: #7a7a85; font-size: 11px; line-height: 16px; }
+.typography-row .typography-span { grid-column: span 2; }
+
+/* Space between a paragraph and the link under it. The column already
+   spaces its items 4px apart, so the margin adds only the difference. */
+#report p + .report-source { margin-top: calc(var(--report-link-gap, 8px) - 4px); }
+
+/* The short line under each big number ("vs 59.82%", "of 38 customers"). */
+#report .insight-metric > p:not(.executive-value) { font-size: var(--report-metric-label-size, 14px); }
+
+/* Subheadings in the page flow use their own size (default 20, Heading S).
+   Titles inside cards (KPI cards, chart cards, the activity table) stay at
+   body size because they belong to the card, not the page outline. */
+#report .report-document h3 { font-size: var(--report-subheading-size, 20px); }
+#report .report-document .kpi-heading h3,
+#report .report-document .report-chart__heading h3,
+#report .report-document .activity-card-header h3 { font-size: var(--report-body-size, 16px); }
+#report .report-document .email-metric h3 { font-size: 14px; }
+
+/* Summary-card numbers at the top (204, 136, 66.67%): their own size,
+   and the same weight as the executive summary numbers. */
+#report .report-kpi .kpi-value { font-size: var(--report-card-metric-size, 40px); font-weight: var(--report-metric-weight, 600); }
+
+/* At a glance follows the Recommended actions layout: no box, rows split by
+   dividers, and each arrow in the same 32px column as the 01, 02 numbers. */
+#report .report-takeaways { border: 0; border-radius: 0; padding: 0; gap: 0; }
+#report .report-takeaways li { gap: 16px; padding: 16px 0; }
+#report .report-takeaways li:first-child { padding-top: 0; }
+#report .report-takeaways li:last-child { padding-bottom: 0; }
+#report .report-takeaways li + li { border-top: 1px solid var(--report-divider); }
+#report .takeaway-symbol { flex: 0 0 32px; width: 32px; text-align: left; color: var(--report-primary); font-weight: var(--report-strong-weight, 600); }
+
+/* Space between the last At a glance item and the summary cards. The section
+   already spaces its parts 24px apart, so the margin adds only the difference. */
+#report .overview-section > .report-kpis { margin-top: calc(var(--report-cards-gap, 48px) - 24px); }
+
+/* Header details. Option A: one line, 14px Regular, secondary gray, no icons. */
+#report .report-meta-line { margin: 0; color: var(--report-secondary); font-size: 14px; font-weight: 400; line-height: 20px; }
+#report .report-meta-line time { white-space: nowrap; }
+#report .report-meta-line .meta-sep { margin: 0 8px; }
+#report[data-meta-style="a"] .report-metadata { display: none; }
+#report:not([data-meta-style="a"]) .report-meta-line { display: none; }
+
+/* Number labels in the executive summary: option A or the original. */
+#report[data-metric-labels="a"] .metric-label-original { display: none; }
+#report:not([data-metric-labels="a"]) .metric-label-a { display: none; }
+#report .metric-label-a .metric-label-line { display: block; white-space: nowrap; }
+
+/* Number labels, option B: swap in the descriptions that carry the numbers
+   (long report only) and keep the original labels under the numbers. */
+#report .insight-description-b { display: none; }
+#report[data-metric-labels="b"][data-length="long"] .insight-copy > p[data-report-modes] { display: none; }
+#report[data-metric-labels="b"][data-length="long"] .insight-description-b { display: block; }
+#report .insight-description-b strong { font-weight: var(--report-strong-weight, 600); color: var(--report-primary); }
+
+/* Content panel reuses the Typography panel's look; its first group label
+   needs no rule above it. */
+.typography-group-label--first { margin-top: 0; padding-top: 0; border-top: 0; }
+/* Header option A wraps only at the dots, never inside a phrase. */
+#report .report-meta-line .meta-part { white-space: nowrap; }
+#report .report-meta-line { display: flex; flex-wrap: wrap; align-items: baseline; }
+
+/* Top of report options. Original shows the page as built; 1–3 hide the
+   original At a glance and Executive summary and show their own version. */
+#report .top-option { display: none; }
+#report[data-top-structure="1"] .top-option[data-top-option="1"],
+#report[data-top-structure="2"] .top-option[data-top-option="2"],
+#report[data-top-structure="3"] .top-option[data-top-option="3"] { display: flex; }
+#report:not([data-top-structure="original"]) #at-a-glance,
+#report:not([data-top-structure="original"]) #executive-summary { display: none; }
+/* Cards keep their space above them wherever they appear. */
+#report .top-option > .report-kpis { margin-top: calc(var(--report-cards-gap, 48px) - 24px); }
+
+/* Option 1: the cards sit under an "At a glance" subheading, as a fourth part
+   of the summary, with the same divider and 16px spacing as the finding rows. */
+#report .summary-glance { display: flex; flex-direction: column; gap: 16px; margin-top: -16px; padding-top: calc(var(--report-cards-gap, 48px) - 16px); border-top: 1px solid var(--report-divider); }
+
+/* Change on the summary cards (example data). Colors are Coral's
+   fg/feedback/success and fg/feedback/danger; flat uses the secondary gray. */
+#report { --change-good: oklch(50% 0.14332 147.63); --change-bad: oklch(50% 0.20259 24.766); --change-flat: var(--report-secondary, #6b6b6b); }
+#report .kpi-change, #report .kpi-trend { display: none; }
+#report:is([data-kpi-change="line"], [data-kpi-change="both"]) .kpi-change { display: block; margin: -12px 0 0; font-size: 13px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+#report .kpi-change--good { color: var(--change-good); }
+#report .kpi-change--bad { color: var(--change-bad); }
+#report .kpi-change--flat { color: var(--change-flat); }
+#report .kpi-change-context { color: var(--report-secondary, #6b6b6b); font-weight: 400; }
+#report:is([data-kpi-change="trend"], [data-kpi-change="both"]) .kpi-trend { display: flex; flex-direction: column; gap: 4px; margin-top: -8px; }
+#report .kpi-trend svg { display: block; width: 100%; height: auto; overflow: visible; }
+#report .kpi-trend-line { fill: none; stroke: #9aa0aa; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+#report .kpi-trend-area { fill: #9aa0aa; opacity: .12; }
+#report .kpi-trend--good .kpi-trend-end { fill: var(--change-good); }
+#report .kpi-trend--bad .kpi-trend-end { fill: var(--change-bad); }
+#report .kpi-trend--flat .kpi-trend-end { fill: var(--change-flat); }
+#report .kpi-trend-caption { font-size: 12px; line-height: 16px; color: var(--report-secondary, #6b6b6b); }
+
+/* Option 2: a small tinted chip beside the number; it drops below the number
+   when the card is too narrow to hold both. */
+#report .kpi-chip { display: none; }
+#report .report-kpi { container-type: inline-size; }
+#report[data-kpi-change="chip"] .report-kpi .kpi-value { display: flex; align-items: center; gap: 8px; }
+@container (max-width: 239px) {
+  #report[data-kpi-change="chip"] .report-kpi .kpi-value { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+#report[data-kpi-change="chip"] .kpi-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 13px; line-height: 20px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#report .kpi-chip--good { color: var(--change-good); background: color-mix(in oklch, var(--change-good) 12%, transparent); }
+#report .kpi-chip--bad { color: var(--change-bad); background: color-mix(in oklch, var(--change-bad) 10%, transparent); }
+#report .kpi-chip--flat { color: var(--change-flat); background: color-mix(in oklch, var(--change-flat) 12%, transparent); }
+
+/* Report type: daily adds "Since yesterday" at the top (example data). */
+#report .since-yesterday { display: none; }
+#report[data-report-type="daily"][data-length="long"] .since-yesterday,
+#report[data-report-type="daily"][data-length="mid"] .since-yesterday,
+#report[data-report-type="daily"][data-length="short"] .since-yesterday { display: flex; }
+#report .since-yesterday-heading { display: flex; flex-direction: column; gap: 4px; }
+#report .since-yesterday-heading p { margin: 0; font-size: 14px; line-height: 20px; color: var(--report-secondary); }
+#report .since-yesterday-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#report .since-yesterday-item p { margin: 0; }
+#report .since-yesterday-lead { font-weight: var(--report-strong-weight, 600); color: var(--report-primary); }
+#report .since-yesterday-detail { color: var(--report-secondary); }
+#report .since-yesterday-quiet { margin: 0; padding-left: 48px; font-size: 14px; line-height: 20px; color: var(--report-secondary); }

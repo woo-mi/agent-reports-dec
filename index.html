@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <meta name="description" content="Agent Reports Dec — Customer Admin and Explorer Activity, using the 18px / 640px report layout.">
-    <title>Agent Reports Dec</title>
+    <title>Agent Reports Dec — Woomi</title>
     <link rel="icon" type="image/svg+xml" href="./assets/ZE1eu.svg">
     <link rel="preload" href="./assets/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./app.css?v=9140daea">
@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="./report.css?v=0a5fbbe4">
     <link rel="stylesheet" href="./charts.css?v=956c2bd2">
     <script type="module" src="./app.js?v=4badceab"></script>
+    <link rel="stylesheet" href="./prototype-versions.css?v=eb90b217">
   </head>
   <body data-pet-version="v3" class="pet-sidebar-collapsed">
     <a class="skip-link" href="#report">Skip to report</a>
@@ -130,5 +131,9 @@
     </div>
     <div class="toast" id="toast" role="status" hidden></div>
     <noscript><p class="noscript-notice">Please enable JavaScript to view Agent Reports Dec.</p></noscript>
+    <script type="module">
+      import { mountPrototypeVersions } from './prototype-versions.js?v=d6eea372';
+      mountPrototypeVersions({ version: 'woomi', container: document.querySelector('.report-version-controls') });
+    </script>
   </body>
 </html>
