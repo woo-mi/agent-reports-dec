@@ -1,6 +1,6 @@
 import { sidebarMarkup, initSidebar } from './sidebar.js?v=57244c2f';
 import { desktopReportMarkup, initDesktopReport } from './desktop-report.js?v=4bd6bf5e';
-import { mobileReportMarkup, initMobileReport } from './mobile-report.js?v=457f0ebe';
+import { mobileReportMarkup, initMobileReport } from './mobile-report.js?v=fe83b487';
 
 const viewStorageKey = 'agent-reports-dec.prototype.view.v1';
 const themeStorageKey = 'agent-reports-dec.prototype.theme.v1';
