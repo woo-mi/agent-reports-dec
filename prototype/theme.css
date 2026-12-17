@@ -182,8 +182,8 @@ body[data-theme="dark"] :is(.desktop-report, .mobile-report) .dr-chart {
   background: var(--theme-background);
 }
 body[data-theme="dark"] :is(.desktop-report, .mobile-report) .dr-chart-caption h3 { color: var(--theme-text); }
-body[data-theme="dark"] .mobile-report .dr-chart-details { color: var(--theme-muted); }
-body[data-theme="dark"] .mobile-report .dr-chart-details summary:focus-visible { outline-color: var(--theme-link); }
+body[data-theme="dark"] :is(.desktop-report, .mobile-report) .dr-chart-details { color: var(--theme-muted); }
+body[data-theme="dark"] :is(.desktop-report, .mobile-report) .dr-chart-details summary:focus-visible { outline-color: var(--theme-link); }
 body[data-theme="dark"] .mobile-report :is(.dr-chart-data-table td, .dr-chart-data-table th,
   .dr-chart-account-data > div) { border-color: var(--theme-border); }
 body[data-theme="dark"] .mobile-report .dr-mobile-rule { background: var(--theme-border); }
