@@ -92,7 +92,8 @@ const choiceControls = [
 function applyPrototypeSettings() {
   const params = new URLSearchParams(location.search);
   const width = validOption(params.get('w'), widthOptions, 640);
-  document.getElementById('desktop-width-label').textContent = `${width}px`;
+  document.getElementById('desktop-width-label').textContent = String(width);
+  document.querySelector('[data-report-device="desktop"]').setAttribute('aria-label', `Desktop preview, ${width} pixels`);
   report.style.setProperty('--content-width', `${currentView === 'mobile' ? 390 : width}px`);
   for (const control of typographyControls) {
     const value = validOption(params.get(settingParam(control.param)), control.options, controlDefault(control));
@@ -207,7 +208,6 @@ function applyTheme(theme, persist = false) {
   document.documentElement.style.colorScheme = next;
   themeToggle.setAttribute('aria-pressed', String(next === 'dark'));
   themeToggle.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-  document.getElementById('theme-label').textContent = next === 'dark' ? 'Dark' : 'Light';
   for (const icon of themeToggle.querySelectorAll('[data-theme-icon]')) {
     icon.toggleAttribute('hidden', icon.dataset.themeIcon !== next);
   }
