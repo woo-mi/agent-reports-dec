@@ -162,6 +162,8 @@ export function initSidebar() {
   document.body.dataset.petVersion = 'v3';
 
   const mobile = matchMedia('(max-width: 900px)');
+  const isMobile = () => mobile.matches || document.body.dataset.view === 'mobile';
+  const mobileToggle = document.getElementById('mobile-nav-toggle');
   const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘B' : 'Ctrl+B';
   let desktopExpanded = false;
   let mobileExpanded = false;
@@ -181,7 +183,7 @@ export function initSidebar() {
   search.setAttribute('aria-controls', filter.id);
   search.setAttribute('aria-expanded', 'false');
 
-  const expanded = () => mobile.matches ? mobileExpanded : desktopExpanded;
+  const expanded = () => isMobile() ? mobileExpanded : desktopExpanded;
   function closeSearch() {
     filter.hidden = true;
     filter.value = '';
@@ -190,12 +192,13 @@ export function initSidebar() {
   }
   function render() {
     const open = expanded();
-    const overlay = mobile.matches && open;
+    const overlay = isMobile() && open;
     document.body.classList.toggle('pet-sidebar-collapsed', !open);
     sidebar.classList.toggle('is-compact', !open);
     sidebar.classList.toggle('is-open', overlay);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', `${open ? 'Collapse' : 'Expand'} sidebar`);
+    mobileToggle?.setAttribute('aria-expanded', String(open));
     toggle.title = `${open ? 'Collapse' : 'Expand'} sidebar (${shortcut})`;
     backdrop.hidden = !overlay;
     main.inert = overlay;
@@ -210,12 +213,14 @@ export function initSidebar() {
     window.dispatchEvent(new Event('pet-sidebar-change'));
   }
   function setExpanded(open, restoreFocus = false) {
-    if (mobile.matches) mobileExpanded = open;
+    if (isMobile()) mobileExpanded = open;
     else desktopExpanded = open;
     render();
-    if (restoreFocus) toggle.focus({ preventScroll: true });
+    if (restoreFocus) (document.body.dataset.view === 'mobile' ? mobileToggle : toggle)?.focus({ preventScroll: true });
   }
   toggle.addEventListener('click', () => setExpanded(!expanded()));
+  mobileToggle?.addEventListener('click', () => { setExpanded(!expanded()); if (expanded()) toggle.focus({ preventScroll: true }); });
+  window.addEventListener('prototype-view-change', () => { mobileExpanded = false; desktopExpanded = false; render(); });
   backdrop.addEventListener('click', () => setExpanded(false, true));
   mobile.addEventListener('change', () => {
     mobileExpanded = false;
@@ -248,7 +253,7 @@ export function initSidebar() {
         !event.target.closest('input, textarea, [contenteditable="true"]')) {
       event.preventDefault(); setExpanded(!expanded(), true); return;
     }
-    if (!mobile.matches || !mobileExpanded) return;
+    if (!isMobile() || !mobileExpanded) return;
     if (event.key === 'Escape') {
       event.preventDefault(); setExpanded(false, true);
     } else if (event.key === 'Tab') {
@@ -263,7 +268,7 @@ export function initSidebar() {
     }
   });
   sidebar.querySelector('[data-nav="New"]')?.addEventListener('click', () => {
-    if (mobile.matches) setExpanded(false, true);
+    if (isMobile()) setExpanded(false, true);
     window.scrollTo({ top: 0, behavior: 'auto' });
   });
   render();
