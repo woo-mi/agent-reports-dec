@@ -408,10 +408,6 @@
 .mobile-report .dr-chart-data-table th{font-weight:500}
 .mobile-report .dr-chart-data-table th:first-child{text-align:left}
 .mobile-report .dr-chart-details>p{margin:8px 0;font-size:13px;line-height:1.5;color:var(--chart-muted)}
-.mobile-report .dr-chart-account-data{margin:0;font-size:12px;line-height:1.5}
-.mobile-report .dr-chart-account-data>div{padding:6px 0;border-bottom:1px solid #eef0f5}
-.mobile-report .dr-chart-account-data dt{font-weight:600;color:var(--chart-ink)}
-.mobile-report .dr-chart-account-data dd{margin:2px 0 0}
 .mobile-report .dr-chart-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap;border:0}
 @container report (max-width:310px){.mobile-report .dr-chart{padding-inline:16px}.mobile-report .dr-chart-group{grid-template-columns:66px minmax(0,1fr);column-gap:8px}.mobile-report .dr-chart-pair{padding-right:10px}.mobile-report .dr-chart-axis-row{padding-left:74px;padding-right:10px}.mobile-report .dr-chart-axis{font-size:10px}}
 
